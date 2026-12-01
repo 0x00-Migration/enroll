@@ -2,4 +2,49 @@
 
 <!-- projects.py 从 projects.json 生成, 不要手改. -->
 
-项目列表还没公布. 公布之前领取不限项目, 应用名自己起.
+在本仓库开「领取仓库」issue, 应用名填下面表里的 id.
+
+- 热身赛项目谁都能领, 只能在热身赛时间内领.
+- 正式赛项目只能在正式赛时间内领, 同一时间只归一个人: 有人领了, 别人就领不了, 直到他放弃, 或者他领了之后一直没有 push, 项目被收回.
+- 不想做了, 开「放弃项目」issue: 仓库归档 (只读, 仍然公开), 正式赛项目回到列表.
+- 想加项目, 开「提名项目」issue, 维护者审核后加进列表. 加进列表后的一段时间里只有提名人能领, 列表里写着到几点.
+
+## 正式赛项目
+
+领取时间: 2026-12-02 20:00 到 2026-12-10 23:59 (北京时间).
+
+| id | 项目 | 档位 | 核心功能 |
+|-|-|-|-|
+| `karakeep` | [Karakeep](https://github.com/karakeep-app/karakeep) | A | 注册登录<br>保存网页链接后，后台抓取完成就显示网页标题、描述和封面图（不要求网页截图）<br>保存文字笔记和图片<br>加标签，放进列表<br>搜索结果能匹配书签标题和正文 |
+| `strapi` | [Strapi](https://github.com/strapi/strapi) | A | 首次创建管理员进入后台<br>用内容类型构建器新建一个集合类型（含文本、富文本、媒体字段），保存后应用自动重启，内容管理器里出现这个类型<br>新建、编辑、发布条目，上传图片到媒体库<br>在应用内的 API 文档页（官方 documentation 插件）请求 GET /api/<集合>，返回已发布的条目，草稿不出现<br>把已发布条目改了只存草稿，接口仍返回旧版本；再次发布后返回新版本 |
+| `docmost` | [Docmost](https://github.com/docmost/docmost) | A | 首次创建工作区和管理员<br>新建空间和页面，块编辑器里插入图片、表格<br>两个窗口编辑同一页面，实时协同<br>页面树拖动调整顺序；编辑后等 1 分钟以上（应用把 PAGE_HISTORY_INTERVAL 设为 1m），页面历史里看到旧版本并能恢复<br>搜索页面正文里的英文关键词能找到该页面 |
+| `homarr` | [Homarr](https://github.com/homarr-labs/homarr) | A | 首次引导创建管理员<br>新建看板，加入应用、书签、时钟等组件并调整布局<br>添加一个指向 https://github.com 的应用磁贴，1 分钟内显示在线；指向一个不存在的地址显示离线<br>多个看板之间切换，设为首页<br>新建用户并加入一个组，给该组授予某看板的权限，用新用户登录后只能看到这个看板 |
+| `rallly` | [Rallly](https://github.com/lukevella/rallly) | A | 首次打开即以本机所有者身份进入（不依赖邮件），新建日期投票并选多个候选时间<br>在另一个窗口打开分享链接，以新参与者名字投票<br>发起人看到投票汇总并选定最终时间<br>在投票下留言评论 |
+| `ghost` | [Ghost](https://github.com/TryGhost/Ghost) | B | 首次进入创建站点和管理员<br>编辑器里写文章、插入图片、发布，在应用里打开站点首页能看到文章和图片<br>新建页面和标签，文章按标签归类<br>改站点标题和强调色，站点首页随之生效<br>后台新增会员并在列表里看到（不含发邮件） |
+| `trilium` | [Trilium Notes](https://github.com/TriliumNext/Trilium) | B | 首次打开选「新建文档」并设置密码；关掉应用再打开，要用这个密码登录<br>新建文本笔记和子笔记，拖动调整层级<br>富文本编辑，插入图片和代码块<br>全文搜索能搜到笔记正文里的词（不只是标题）<br>查看笔记修订历史并恢复旧版本 |
+| `actual-budget` | [Actual Budget](https://github.com/actualbudget/actual) | B | 首次打开设置服务器密码并登录（服务器就是应用自带的后端，不用填地址），退出后要输密码才能再进；不能选「Don't use a server」<br>新建预算、添加账户、录入交易，按分类分配预算，余额结转到下个月<br>导入 CSV 或 OFX 交易文件<br>报表（净资产、现金流）正常显示<br>文件列表里这个预算显示为已同步；关闭文件并删除本机副本，再从文件列表下载打开，账户和交易都还在 |
+| `audiobookshelf` | [Audiobookshelf](https://github.com/advplyr/audiobookshelf) | B | 首次创建管理员（设密码），新建有声书库，目录放在应用数据目录下<br>通过上传页上传一本 MP3 有声书（评测方提供样本），扫描后显示书目、封面、章节<br>播放 MP3，进度自动保存，重开后从上次位置继续<br>修改书目元数据（标题、作者）并保存<br>新建合集，把书加进去 |
+| `ghostfolio` | [Ghostfolio](https://github.com/ghostfolio/ghostfolio) | B | 点 Get started 生成安全令牌，退出后用令牌重新登录；第一个用户自动成为管理员<br>新建账户，添加买入、卖出交易（股票、ETF）<br>总览显示持仓、市值和收益<br>导出 JSON 后删除一条交易，再导入恢复<br>分析页图表正常显示 |
+| `convertx` | [ConvertX](https://github.com/C4illin/ConvertX) | B | 注册登录<br>PNG 转 WebP（vips 或 ffmpeg）并下载结果<br>Markdown 转 DOCX（pandoc）<br>MP4 转 MP3（ffmpeg）<br>历史记录里看到转换过的文件并能重新下载 |
+| `etherpad` | [Etherpad](https://github.com/ether/etherpad) | B | 新建 pad，输入文字并设置加粗、列表等格式<br>两个窗口打开同一个 pad，一边输入另一边实时出现<br>时间滑块回放历史版本<br>导出为 HTML 和纯文本<br>聊天框发的消息另一个窗口收到 |
+| `unleash` | [Unleash](https://github.com/Unleash/unleash) | B | 用默认管理员 admin / unleash4all 登录<br>在 Default 项目里新建功能开关，在 development 环境里打开、关闭<br>添加 Gradual rollout 策略并设置百分比，再加约束 userId IN [指定值]<br>在 Playground 输入上下文，看到开关的计算结果<br>创建 API 令牌 |
+| `hedgedoc` | [HedgeDoc](https://github.com/hedgedoc/hedgedoc) | B | 新建笔记，左边编辑右边实时预览 Markdown<br>两个窗口编辑同一篇笔记，内容实时同步<br>上传图片插入笔记，正常显示（存本地）<br>以只读发布页和幻灯片模式查看<br>注册登录后在历史列表看到自己的笔记 |
+| `zipline` | [Zipline](https://github.com/diced/zipline) | B | 首次创建管理员并登录后台<br>网页上传文件和图片，得到访问链接并能打开<br>创建短链接，在应用内打开短链接能跳到原地址<br>文件列表里搜索、删除文件，查看统计<br>新建文件夹整理文件 |
+| `spacedeck` | [Spacedeck](https://github.com/spacedeck/spacedeck-open) | B | 用邀请码（默认 top-sekrit）注册登录，新建空间<br>在空间里加文字、便签、形状，上传图片，并能移动、缩放<br>两个窗口打开同一空间，改动实时同步<br>新建文件夹整理空间 |
+| `uptime-kuma` | [Uptime Kuma](https://github.com/louislam/uptime-kuma) | B | 首次进入选择 SQLite 数据库，创建管理员账号<br>添加 HTTP(s) 监控，状态和响应时间图表实时刷新<br>添加「关键字」监控和 DNS 监控（用公共解析器如 1.1.1.1 查 A 记录）各一个，结果正确；不验 Ping 监控<br>暂停、恢复、删除监控<br>新建状态页，选几个监控项发布并能打开 |
+| `pigallery2` | [PiGallery 2](https://github.com/bpatrik/pigallery2) | B | 用默认管理员登录，图库目录指向应用自带的示例照片（或设置里指定的目录），扫描后按文件夹浏览缩略图<br>打开大图，左右切换，查看 EXIF 信息<br>按文件名、日期搜索照片<br>生成分享链接，退出登录后在应用里打开能查看 |
+| `homepage` | [Homepage](https://github.com/gethomepage/homepage) | C | 按 services.yaml 显示服务分组和卡片<br>书签（bookmarks.yaml）显示并能点开<br>搜索小组件输入关键字出现联想建议（由后端代理）<br>服务卡片显示 siteMonitor 响应时间（不验 ping）<br>resources 小组件显示本机 CPU、内存、磁盘 |
+| `dashy` | [Dashy](https://github.com/lissy93/dashy) | C | 按配置显示分组和应用磁贴，点击能打开链接<br>在界面里增删磁贴并选「保存到磁盘」（写回 conf.yml）；在设置里清掉本地改动后刷新，改动仍在<br>状态检查：磁贴显示在线或离线（走后端，不验 ping）<br>系统信息小组件显示主机内存、运行时长（来自后端）<br>切换主题；搜索栏能过滤磁贴 |
+| `node-red` | [Node-RED](https://github.com/node-red/node-red) | C | 编辑器里拖入 inject 和 debug 节点连线、部署，点 inject 在调试面板看到输出<br>加 function 节点改写消息（代码编辑器能正常输入），输出正确<br>用 http request 节点请求外网接口，调试面板显示返回内容<br>导出流程为 JSON 再导入，流程一致<br>重开应用后已部署的流程还在 |
+| `kutt` | [Kutt](https://github.com/thedevs-network/kutt) | C | 首次打开创建管理员并登录<br>输入长链接生成短链接，在应用里打开这个短链接会跳到原地址<br>自定义短链后缀；给短链设密码，打开时先要求输入密码<br>在列表里查看、编辑、删除自己的短链接<br>打开过的短链在统计页显示访问次数 |
+| `browserquest` | [BrowserQuest](https://github.com/mozilla/BrowserQuest) | C | 输入名字进入地图，点击移动角色<br>打怪或开宝箱拿到装备，装备后外观变化<br>两个窗口用不同名字进入同一世界，能看见对方走动<br>聊天消息两边都收到<br>角色死亡后能复活继续 |
+| `thelounge` | [The Lounge](https://github.com/thelounge/thelounge) | C | 添加 IRC 网络（如 Libera.Chat）并连接成功<br>加入频道，收发消息<br>关掉所有窗口再打开，之前加入的网络和频道自动重连，刚才的聊天记录还在<br>在应用里再添加一个连到同一网络的连接（换一个昵称），两个昵称互发私聊能收到<br>改设置（如主题）后保存生效 |
+| `send` | [Send](https://github.com/timvisee/send) | C | 选文件上传，得到分享链接<br>应用内提供打开分享链接的入口，在另一个窗口打开链接下载，文件内容和原文件一致<br>设下载次数为 1，下载一次后链接失效；过期时间设 5 分钟，到期后失效<br>给分享加密码，不输密码打不开 |
+| `bytestash` | [ByteStash](https://github.com/jordan-dalby/ByteStash) | C | 注册第一个账号并登录<br>新建片段：标题、描述、多个代码文件，语法高亮正确<br>编辑、删除片段，重开应用后数据还在<br>按分类筛选、按关键字搜索<br>生成分享链接；退出登录后在应用里打开该链接，能只读查看且不能编辑 |
+| `tiddlywiki` | [TiddlyWiki](https://github.com/TiddlyWiki/TiddlyWiki5) | C | 打开应用即是服务器版维基（侧栏有同步状态图标，不是单文件版的「保存」按钮）<br>新建、编辑、删除条目（含标签）后同步状态显示已保存；应用数据目录 tiddlers/ 下对应的 .tid 文件随之新建、更新、删除<br>两个窗口：窗口 A 新建条目，窗口 B 从服务器获取更新后出现该条目<br>拖入一张图片，作为单独文件保存，关闭所有窗口重开后仍正常显示<br>按标签查看，搜索能找到条目内容 |
+| `whitebophir` | [WBO whiteboard](https://github.com/lovasoa/whitebophir) | C | 画笔、直线、矩形、文字工具都能画<br>橡皮擦可用<br>两个窗口打开同名白板，一边画另一边实时出现<br>画完等两三秒再关，重开后白板内容还在<br>把白板下载为 SVG 图片 |
+| `cloudcmd` | [Cloud Commander](https://github.com/coderaiser/cloudcmd) | C | 双栏浏览目录，进入子目录、返回上级<br>新建文件和文件夹、重命名、删除<br>在两栏之间复制、移动文件<br>用内置编辑器打开文本文件，修改后保存<br>把本机文件上传到当前目录 |
+| `psitransfer` | [PsiTransfer](https://github.com/psi-4ward/psitransfer) | C | 选多个文件上传，显示进度，完成后得到下载链接<br>在应用里打开下载链接，能下载单个文件，也能打包下载 zip<br>设置下载密码，不输密码不能下载<br>设为一次性下载，下载一次后再打开链接提示已失效 |
+| `agar-io-clone` | [Agar.io clone](https://github.com/owenashurst/agar.io-clone) | C | 输入昵称进入游戏，鼠标控制细胞移动<br>吃到地图上的食物后细胞变大，排行榜实时更新<br>开两个窗口进同一局，互相看得见；体积明显大的一方能吞掉小的一方<br>分裂（空格）和喷射质量（W）可用<br>游戏内聊天：一个窗口发的消息另一个窗口收到 |
+| `raneto` | [Raneto](https://github.com/ryanlelek/Raneto) | C | 首页按目录列出文章，点开 Markdown 渲染正常<br>全文搜索能搜到文章正文里的词<br>用应用说明里给出的账号登录后，在线新建、编辑、删除文章，改动写回文件<br>新建分类（目录），导航里出现 |
+| `tasks-md` | [Tasks.md](https://github.com/BaldissaraMatheus/Tasks.md) | C | 新建、重命名、删除看板列<br>新建卡片并拖到别的列，重开应用后位置不丢<br>卡片内容保存为应用数据目录下对应列文件夹里的 .md 文件<br>给卡片加标签，并按标签筛选 |
