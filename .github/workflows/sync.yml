@@ -1,0 +1,37 @@
+name: Sync the list from the site
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    concurrency:
+      group: enroll
+      queue: max
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Bring projects.json and PROJECTS.md in line with the site
+        env:
+          SITE_LIST_URL: ${{ vars.SITE_LIST_URL }}
+        run: python3 -u sync_site.py
+      - name: Test the synced list
+        run: python3 -m unittest discover -s tests
+      - name: Commit and push when the list changed
+        run: |
+          if git diff --quiet; then
+            echo "No change."
+            exit 0
+          fi
+          count=$(python3 -c 'import json; print(len(json.load(open("projects.json"))["projects"]))')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: sync the list from the site ($count projects)"
+          git push origin HEAD:main

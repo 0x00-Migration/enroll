@@ -54,7 +54,7 @@ class WorkflowTest(unittest.TestCase):
         self.assertTrue(runs(condition, "workflow_dispatch"))
 
     def test_claims_and_idle_release_queue_in_one_group_at_the_job_level(self):
-        for name in ("enroll.yml", "idle.yml"):
+        for name in ("enroll.yml", "idle.yml", "sync.yml"):
             with self.subTest(workflow=name):
                 header, jobs = (WORKFLOWS / name).read_text(encoding="utf-8").split("\njobs:\n")
                 self.assertNotIn("concurrency:", header)

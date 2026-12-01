@@ -16,6 +16,7 @@
   领取表单和提名表单里 `PROJECTS.md` 的链接写死了组织 `0x00-Migration`, 换组织要一起改.
 - `.github/workflows/enroll.yml`: 标题含 `领取仓库` 或 `放弃项目` 的 issue 打开时运行 `enroll.py` (机器人再按去掉首尾空格的完整标题分辨; 标题被改过、只是含有这两个词的, 比如 `领取仓库karakeep`, 不领也不放弃, 回复「标题要和表单里的一样」并关掉 issue); 手动运行可填 issue 号重试.
   这些 job 排成一队, 一次只跑一个 (job 级 concurrency 组 `enroll`), 两个人不会同时领到同一个项目. 提名和别的 issue 不跑机器人.
+- `.github/workflows/sync.yml` (`Sync the list from the site`): 每 10 分钟 (也可以手动) 运行 `sync_site.py`, 从官网公开的 JSON (`https://0x00.community/events/star-hunter/projects.json`, 可用变量 `SITE_LIST_URL` 改) 取清单, 跟官网不一样就重写 `projects.json` 和 `PROJECTS.md`, 跑完测试后提交到 main. 项目、档位、核心功能以官网为准; 时间段、`max_repos`、每个项目的 `reserved` 和热身赛项目只在本仓库改, 同步时保留; 带 `reserved` 的项目官网还没列时也保留, 所以提名项目可以先在这里加上 `reserved`, 再加到官网. 官网清单为空、少于现在的一半或通不过 `projects.py` 的检查时拒绝同步, 文件不动, 这次运行失败. 和领取、收回在同一个 job 级 concurrency 组里排队.
 - `.github/workflows/idle.yml` (`Release idle claims`): 每小时运行一次 `idle.py`, 也可以手动运行; 和领取在同一个 job 级 concurrency 组里排队.
 - `enroll.py`: 领取和放弃, 可重复运行 (中途失败重跑会接着做, 不会重复建仓库、重复邀请或重复归档).
 - `idle.py`: 收回长时间没有 push 的正式赛项目, 见「项目列表」.
@@ -54,7 +55,7 @@
 - 提名人优先: 提名的项目加进列表时, 给它加 `"reserved": {"for": "<提名人的 GitHub 用户名>", "until": "<时间>"}`, `until` 一般写加进列表的时间加 24 小时.
   `until` 之前只有提名人能领 (用户名不分大小写), 别人领会被拒绝, 回复里写明提名人和时间; 到 `until` 以后谁都能领. `PROJECTS.md` 的项目名下面会写「提名人 @x 优先领, 到 …」.
   热身赛项目谁都能领, 不能加 `reserved`. 提名人领到以后可以把 `reserved` 删掉, 留着也不影响.
-- 加项目: 在 `projects.json` 的 `projects` 里加一项, 运行 `python3 projects.py` 重新生成 `PROJECTS.md`, 两个文件一起提交. 例如:
+- 加项目: 清单以官网为准, 在 0x00.community 仓库的 `src/data/star-hunter-projects.ts` 里加, 官网部署后 10 分钟内同步过来; 直接改这里的 `projects` 会被下一次同步覆盖. 只在这里加 (比如官网没有的热身赛项目) 时, 在 `projects.json` 的 `projects` 里加一项, 运行 `python3 projects.py` 重新生成 `PROJECTS.md`, 两个文件一起提交. 例如:
 
   ```json
   {"id": "excalidraw", "name": "Excalidraw", "upstream": "https://github.com/excalidraw/excalidraw", "tier": "A", "features": ["画图", "导出 PNG"], "warmup": false}
