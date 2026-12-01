@@ -19,58 +19,108 @@
   ],
   "projects": [
     {
-      "id": "hoppscotch",
-      "name": "Hoppscotch",
-      "upstream": "https://github.com/hoppscotch/hoppscotch",
+      "id": "onlyoffice",
+      "name": "ONLYOFFICE Docs",
+      "upstream": "https://github.com/ONLYOFFICE/DocumentServer",
       "tier": "A",
       "features": [
-        "用应用说明里的本地登录方式登录；另开一个窗口也是已登录状态",
-        "在一个窗口新建集合并保存一个请求，另一个窗口不用刷新就出现这个集合",
-        "新建团队工作区并在里面建集合；切回个人工作区看不到它，切回团队又能看到",
-        "给集合建 Mock 服务器并给某个请求存一个示例响应；向 Mock 地址发请求，返回这个示例，Mock 日志里有这次调用",
-        "发过的请求出现在历史里；退出登录再登录，历史和环境变量都还在"
+        "新建一个文档，输入文字、设标题和加粗、插入本机图片和一个 3×3 表格，保存后关掉应用再打开，内容和格式都在",
+        "新建一个表格，填几个数字并用 =SUM() 和 =AVERAGE() 算出正确结果，保存后重开公式和结果都在",
+        "新建一个演示文稿，加三页幻灯片（标题、文字、图片），保存后重开页数和内容不变，能从头放映",
+        "从本机导入一个 docx 和一个 xlsx，打开后内容正确可编辑；改动后分别下载为 docx/xlsx 和 PDF，到本机用别的软件打开内容一致",
+        "开两个窗口打开同一个文档，一个窗口输入的文字几秒内出现在另一个窗口，并显示另一位编辑者"
       ],
       "warmup": false
     },
     {
-      "id": "documenso",
-      "name": "Documenso",
-      "upstream": "https://github.com/documenso/documenso",
+      "id": "langfuse",
+      "name": "Langfuse",
+      "upstream": "https://github.com/langfuse/langfuse",
       "tier": "A",
       "features": [
-        "首次打开用本机账号登录（不依赖邮件），上传一个 PDF 新建文档",
-        "把自己加为签署人，放签名、姓名、日期字段，发送时选不发邮件；在文档列表点签署，手写签名后完成",
-        "再建一份有两个签署人的文档：在另一个窗口打开第二个签署人的签署链接并签完，文档状态变为已完成",
-        "下载已完成的 PDF：签名、姓名、日期在对应位置，末尾附签署证书页，用 PDF 阅读器能看到文档带数字签名",
-        "文档的审计日志列出创建、发送、打开、签署、完成各步"
+        "注册登录并建项目，拿到密钥",
+        "从测试页上报一条调用链，界面里出现",
+        "新建提示词并发布第二个版本",
+        "建数据集并给一条追踪打分"
       ],
       "warmup": false
     },
     {
-      "id": "karakeep",
-      "name": "Karakeep",
-      "upstream": "https://github.com/karakeep-app/karakeep",
+      "id": "huly",
+      "name": "Huly",
+      "upstream": "https://github.com/hcengineering/platform",
+      "tier": "A",
+      "features": [
+        "首次建工作区和账号",
+        "建项目和议题，看板拖动",
+        "两个窗口协同编辑文档",
+        "频道里聊天实时同步",
+        "全文搜索找到议题"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "affine",
+      "name": "AFFiNE",
+      "upstream": "https://github.com/toeverything/AFFiNE",
       "tier": "A",
       "features": [
         "注册登录",
-        "保存网页链接后，后台抓取完成就显示网页标题、描述和封面图（不要求网页截图）",
-        "保存文字笔记和图片",
-        "加标签，放进列表",
-        "搜索结果能匹配书签标题和正文"
+        "新建文档，用块编辑标题、列表、代码块",
+        "切到白板模式画图和便签",
+        "两个窗口协同编辑同一文档"
       ],
       "warmup": false
     },
     {
-      "id": "docmost",
-      "name": "Docmost",
-      "upstream": "https://github.com/docmost/docmost",
+      "id": "puter",
+      "name": "Puter",
+      "upstream": "https://github.com/HeyPuter/puter",
       "tier": "A",
       "features": [
-        "首次创建工作区和管理员",
-        "新建空间和页面，块编辑器里插入图片、表格",
-        "两个窗口编辑同一页面，实时协同",
-        "页面树拖动调整顺序；编辑后等 1 分钟以上（应用把 PAGE_HISTORY_INTERVAL 设为 1m），页面历史里看到旧版本并能恢复",
-        "搜索页面正文里的英文关键词能找到该页面"
+        "首次创建账号",
+        "桌面上建文件夹、上传、重命名、删除文件",
+        "用内置编辑器打开文本文件、修改并保存",
+        "两个窗口里文件变化实时同步"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "tooljet",
+      "name": "ToolJet",
+      "upstream": "https://github.com/ToolJet/ToolJet",
+      "tier": "A",
+      "features": [
+        "创建工作区和管理员",
+        "拖组件搭一个表单应用",
+        "在内置数据库建表，表单写入后表格里查到",
+        "发布后在另一个窗口使用"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "novu",
+      "name": "Novu",
+      "upstream": "https://github.com/novuhq/novu",
+      "tier": "A",
+      "features": [
+        "注册登录",
+        "建一个站内信通知工作流",
+        "从测试页触发，收件箱实时收到",
+        "改订阅者偏好后不再收到"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "sim",
+      "name": "Sim",
+      "upstream": "https://github.com/simstudioai/sim",
+      "tier": "A",
+      "features": [
+        "注册登录",
+        "画布上连起触发器、智能体、函数三个块",
+        "运行并看到每一步的输出",
+        "两个窗口协同编辑同一画布"
       ],
       "warmup": false
     },
@@ -89,20 +139,6 @@
       "warmup": false
     },
     {
-      "id": "formbricks",
-      "name": "Formbricks",
-      "upstream": "https://github.com/formbricks/formbricks",
-      "tier": "A",
-      "features": [
-        "首次打开按引导注册管理员（不需要邮件验证）并创建组织和工作区",
-        "新建链接问卷，加单选、评分、开放文本三道题并发布",
-        "在应用里打开问卷链接（另一个窗口），填写并提交两份答卷",
-        "问卷汇总页显示答卷数和每道题的统计，答卷列表能看到每份答卷的内容",
-        "按某道题的答案筛选答卷，再把答卷导出为 CSV"
-      ],
-      "warmup": false
-    },
-    {
       "id": "grist",
       "name": "Grist",
       "upstream": "https://github.com/gristlabs/grist-core",
@@ -117,43 +153,56 @@
       "warmup": false
     },
     {
-      "id": "onlyoffice",
-      "name": "ONLYOFFICE Docs",
-      "upstream": "https://github.com/ONLYOFFICE/DocumentServer",
+      "id": "webstudio",
+      "name": "Webstudio",
+      "upstream": "https://github.com/webstudio-is/webstudio",
       "tier": "A",
       "features": [
-        "新建一个文档，输入文字、设标题和加粗、插入本机图片和一个 3×3 表格，保存后关掉应用再打开，内容和格式都在",
-        "新建一个表格，填几个数字并用 =SUM() 和 =AVERAGE() 算出正确结果，保存后重开公式和结果都在",
-        "新建一个演示文稿，加三页幻灯片（标题、文字、图片），保存后重开页数和内容不变，能从头放映",
-        "从本机导入一个 docx 和一个 xlsx，打开后内容正确可编辑；改动后分别下载为 docx/xlsx 和 PDF，到本机用别的软件打开内容一致",
-        "开两个窗口打开同一个文档，一个窗口输入的文字几秒内出现在另一个窗口，并显示另一位编辑者"
+        "本地登录",
+        "新建项目，拖入文字、图片、按钮",
+        "改样式，画布实时变化",
+        "新建第二个页面并加导航链接",
+        "导出静态站点"
       ],
       "warmup": false
     },
     {
-      "id": "homarr",
-      "name": "Homarr",
-      "upstream": "https://github.com/homarr-labs/homarr",
+      "id": "oneuptime",
+      "name": "OneUptime",
+      "upstream": "https://github.com/OneUptime/oneuptime",
       "tier": "A",
       "features": [
-        "首次引导创建管理员",
-        "新建看板，加入应用、书签、时钟等组件并调整布局",
-        "添加一个指向 https://github.com 的应用磁贴，1 分钟内显示在线；指向一个不存在的地址显示离线",
-        "多个看板之间切换，设为首页",
-        "新建用户并加入一个组，给该组授予某看板的权限，用新用户登录后只能看到这个看板"
+        "注册登录",
+        "新建对测试接口的 HTTP 监控",
+        "监控失败时自动建故障",
+        "建状态页显示监控"
       ],
       "warmup": false
     },
     {
-      "id": "rallly",
-      "name": "Rallly",
-      "upstream": "https://github.com/lukevella/rallly",
+      "id": "bigcapital",
+      "name": "Bigcapital",
+      "upstream": "https://github.com/bigcapitalhq/bigcapital",
       "tier": "A",
       "features": [
-        "首次打开即以本机所有者身份进入（不依赖邮件），新建日期投票并选多个候选时间",
-        "在另一个窗口打开分享链接，以新参与者名字投票",
-        "发起人看到投票汇总并选定最终时间",
-        "在投票下留言评论"
+        "注册并建组织",
+        "添加客户，开一张发票",
+        "登记收款",
+        "资产负债表和利润表里看到这笔业务",
+        "导出发票 PDF"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "snapotter",
+      "name": "SnapOtter",
+      "upstream": "https://github.com/snapotter-hq/SnapOtter",
+      "tier": "A",
+      "features": [
+        "上传图片压缩并换格式",
+        "合并两个 PDF",
+        "把一段视频转成另一种格式",
+        "批量任务的进度实时显示"
       ],
       "warmup": false
     },
@@ -161,7 +210,7 @@
       "id": "excalidraw",
       "name": "Excalidraw",
       "upstream": "https://github.com/excalidraw/excalidraw",
-      "tier": "B",
+      "tier": "A",
       "features": [
         "两个窗口加入同一协作房间：一个窗口画的图形和鼠标指针实时出现在另一个窗口",
         "在协作房间里插入一张本地图片，另一个窗口也显示出这张图片",
@@ -172,16 +221,257 @@
       "warmup": false
     },
     {
+      "id": "immich",
+      "name": "Immich",
+      "upstream": "https://github.com/immich-app/immich",
+      "tier": "A",
+      "features": [
+        "首次创建管理员",
+        "网页上传照片和视频，生成缩略图、视频可播放",
+        "时间线浏览并查看 EXIF",
+        "建相册并分享给另一个用户"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "hoppscotch",
+      "name": "Hoppscotch",
+      "upstream": "https://github.com/hoppscotch/hoppscotch",
+      "tier": "A",
+      "features": [
+        "用应用说明里的本地登录方式登录；另开一个窗口也是已登录状态",
+        "在一个窗口新建集合并保存一个请求，另一个窗口不用刷新就出现这个集合",
+        "新建团队工作区并在里面建集合；切回个人工作区看不到它，切回团队又能看到",
+        "给集合建 Mock 服务器并给某个请求存一个示例响应；向 Mock 地址发请求，返回这个示例，Mock 日志里有这次调用",
+        "发过的请求出现在历史里；退出登录再登录，历史和环境变量都还在"
+      ],
+      "warmup": false
+    },
+    {
       "id": "strapi",
       "name": "Strapi",
       "upstream": "https://github.com/strapi/strapi",
-      "tier": "B",
+      "tier": "A",
       "features": [
         "首次创建管理员进入后台",
         "用内容类型构建器新建一个集合类型（含文本、富文本、媒体字段），保存后应用自动重启，内容管理器里出现这个类型",
         "新建、编辑、发布条目，上传图片到媒体库",
         "在应用内的 API 文档页（官方 documentation 插件）请求 GET /api/<集合>，返回已发布的条目，草稿不出现",
         "把已发布条目改了只存草稿，接口仍返回旧版本；再次发布后返回新版本"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "twenty",
+      "name": "Twenty",
+      "upstream": "https://github.com/twentyhq/twenty",
+      "tier": "A",
+      "features": [
+        "创建工作区和账号",
+        "新建公司、联系人、商机并关联",
+        "看板上拖动商机改阶段",
+        "加一个自定义字段并填值",
+        "导入一份 CSV"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "librechat",
+      "name": "LibreChat",
+      "upstream": "https://github.com/LibreChat-AI/LibreChat",
+      "tier": "A",
+      "features": [
+        "注册登录",
+        "选模型发消息，回复流式出现",
+        "搜索找到之前的会话",
+        "新建一个预设并用它对话"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "rocketchat",
+      "name": "Rocket.Chat",
+      "upstream": "https://github.com/RocketChat/Rocket.Chat",
+      "tier": "A",
+      "features": [
+        "首次建管理员",
+        "建频道，两个窗口实时聊天",
+        "私信、讨论串、表情回应",
+        "上传一个文件并下载"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "wekan",
+      "name": "WeKan",
+      "upstream": "https://github.com/wekan/wekan",
+      "tier": "A",
+      "features": [
+        "注册本地账号并登录（不配邮件也能注册）",
+        "新建看板，加列表和卡片，把卡片拖到另一个列表，重开应用后位置不变",
+        "两个窗口打开同一看板：一个窗口新建或移动卡片，另一个窗口不刷新就跟着变",
+        "卡片上加标签、截止日期、清单和评论，上传一张图片附件后卡片上能看到",
+        "按标签筛选卡片，只显示带这个标签的卡片"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "etherpad",
+      "name": "Etherpad",
+      "upstream": "https://github.com/ether/etherpad",
+      "tier": "A",
+      "features": [
+        "新建 pad，输入文字并设置加粗、列表等格式",
+        "两个窗口打开同一个 pad，一边输入另一边实时出现",
+        "时间滑块回放历史版本",
+        "导出为 HTML 和纯文本",
+        "聊天框发的消息另一个窗口收到"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "trek",
+      "name": "TREK",
+      "upstream": "https://github.com/liketrek/TREK",
+      "tier": "A",
+      "features": [
+        "注册登录",
+        "新建行程并按天添加地点",
+        "记录预算和一条预订",
+        "两个窗口同时编辑行程，改动实时出现"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "peertube",
+      "name": "PeerTube",
+      "upstream": "https://github.com/Chocobozzz/PeerTube",
+      "tier": "A",
+      "features": [
+        "管理员登录",
+        "上传视频并等转码完成",
+        "播放并拖动进度",
+        "建频道和播放列表",
+        "发评论"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "audiobookshelf",
+      "name": "Audiobookshelf",
+      "upstream": "https://github.com/advplyr/audiobookshelf",
+      "tier": "A",
+      "features": [
+        "首次创建管理员（设密码），新建有声书库，目录放在应用数据目录下",
+        "通过上传页上传一本 MP3 有声书（评测方提供样本），扫描后显示书目、封面、章节",
+        "播放 MP3，进度自动保存，重开后从上次位置继续",
+        "修改书目元数据（标题、作者）并保存",
+        "新建合集，把书加进去"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "misskey",
+      "name": "Misskey",
+      "upstream": "https://github.com/misskey-dev/misskey",
+      "tier": "A",
+      "features": [
+        "第一个账号成为管理员",
+        "发帖、带图、回复、表情回应",
+        "两个窗口里时间线实时更新",
+        "关注另一个账号，对方收到通知"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "gauzy",
+      "name": "Ever Gauzy",
+      "upstream": "https://github.com/ever-co/ever-gauzy",
+      "tier": "A",
+      "features": [
+        "首次创建组织和管理员",
+        "添加员工和客户",
+        "开计时器记录工时，工时表里看到",
+        "给客户开一张发票"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "cryptpad",
+      "name": "CryptPad",
+      "upstream": "https://github.com/cryptpad/cryptpad",
+      "tier": "A",
+      "features": [
+        "注册账号（用户名 + 密码）并登录；退出后再用同一账号登录，云盘里的文档都在",
+        "新建富文本文档，输入文字并设置加粗、列表等格式；关闭应用重开后从云盘打开，内容还在",
+        "两个窗口登录同一账号、打开同一文档，一边输入另一边实时出现",
+        "新建电子表格，填几个数并写求和公式，重开后数据和计算结果都在",
+        "新建看板，加列和卡片并把卡片拖到另一列，另一个窗口实时看到变化"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "openpanel",
+      "name": "OpenPanel",
+      "upstream": "https://github.com/Openpanel-dev/openpanel",
+      "tier": "A",
+      "features": [
+        "注册登录并建项目",
+        "测试页上报事件，实时面板出现",
+        "建一个两步漏斗报表",
+        "查看一个用户的画像"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "tianji",
+      "name": "Tianji",
+      "upstream": "https://github.com/msgbyte/tianji",
+      "tier": "A",
+      "features": [
+        "注册登录",
+        "添加网站，测试页上报访问",
+        "新建对测试接口的 HTTP 监控",
+        "建状态页并显示监控结果"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "saltcorn",
+      "name": "Saltcorn",
+      "upstream": "https://github.com/saltcorn/saltcorn",
+      "tier": "A",
+      "features": [
+        "首次启动创建管理员",
+        "新建表和几个字段",
+        "建列表视图和编辑表单视图",
+        "建页面把两个视图放在一起，能录入和查看数据"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "growi",
+      "name": "GROWI",
+      "upstream": "https://github.com/growilabs/growi",
+      "tier": "A",
+      "features": [
+        "安装时建管理员",
+        "建父页面和子页面",
+        "两个窗口协同编辑同一页面",
+        "上传附件并评论"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "crowi",
+      "name": "Crowi",
+      "upstream": "https://github.com/crowi/crowi",
+      "tier": "A",
+      "features": [
+        "首次建管理员",
+        "建页面和子页面",
+        "两个窗口协同编辑",
+        "查看历史版本"
       ],
       "warmup": false
     },
@@ -200,6 +490,19 @@
       "warmup": false
     },
     {
+      "id": "calcom",
+      "name": "Cal.diy",
+      "upstream": "https://github.com/calcom/cal.diy",
+      "tier": "B",
+      "features": [
+        "注册并设置可预约时间",
+        "新建一个活动类型",
+        "在另一个窗口打开预约页并预约",
+        "预约出现在列表里，能改期和取消"
+      ],
+      "warmup": false
+    },
+    {
       "id": "trilium",
       "name": "Trilium Notes",
       "upstream": "https://github.com/TriliumNext/Trilium",
@@ -214,114 +517,30 @@
       "warmup": false
     },
     {
-      "id": "wekan",
-      "name": "WeKan",
-      "upstream": "https://github.com/wekan/wekan",
+      "id": "docmost",
+      "name": "Docmost",
+      "upstream": "https://github.com/docmost/docmost",
       "tier": "B",
       "features": [
-        "注册本地账号并登录（不配邮件也能注册）",
-        "新建看板，加列表和卡片，把卡片拖到另一个列表，重开应用后位置不变",
-        "两个窗口打开同一看板：一个窗口新建或移动卡片，另一个窗口不刷新就跟着变",
-        "卡片上加标签、截止日期、清单和评论，上传一张图片附件后卡片上能看到",
-        "按标签筛选卡片，只显示带这个标签的卡片"
+        "首次创建工作区和管理员",
+        "新建空间和页面，块编辑器里插入图片、表格",
+        "两个窗口编辑同一页面，实时协同",
+        "页面树拖动调整顺序；编辑后等 1 分钟以上（应用把 PAGE_HISTORY_INTERVAL 设为 1m），页面历史里看到旧版本并能恢复",
+        "搜索页面正文里的英文关键词能找到该页面"
       ],
       "warmup": false
     },
     {
-      "id": "linkwarden",
-      "name": "Linkwarden",
-      "upstream": "https://github.com/linkwarden/linkwarden",
+      "id": "formbricks",
+      "name": "Formbricks",
+      "upstream": "https://github.com/formbricks/formbricks",
       "tier": "B",
       "features": [
-        "注册账号（用户名 + 密码）并登录",
-        "新建集合和子集合，添加书签并填写名称、描述、标签；按标签筛选、按关键字搜索都能找到它",
-        "上传一张本地图片和一个 PDF 作为书签：图片在列表里有预览图，两者点开都能在应用里查看",
-        "导入浏览器导出的书签 HTML 文件，书签按原来的文件夹出现在集合里",
-        "把集合共享给另一个注册用户并只给查看权限，换那个账号登录后能看到集合但不能编辑；把集合设为公开，退出登录后在应用里打开公开链接能只读浏览"
-      ],
-      "warmup": false
-    },
-    {
-      "id": "audiobookshelf",
-      "name": "Audiobookshelf",
-      "upstream": "https://github.com/advplyr/audiobookshelf",
-      "tier": "B",
-      "features": [
-        "首次创建管理员（设密码），新建有声书库，目录放在应用数据目录下",
-        "通过上传页上传一本 MP3 有声书（评测方提供样本），扫描后显示书目、封面、章节",
-        "播放 MP3，进度自动保存，重开后从上次位置继续",
-        "修改书目元数据（标题、作者）并保存",
-        "新建合集，把书加进去"
-      ],
-      "warmup": false
-    },
-    {
-      "id": "habitica",
-      "name": "Habitica",
-      "upstream": "https://github.com/HabitRPG/habitica",
-      "tier": "B",
-      "features": [
-        "用用户名、邮箱和密码注册本地账号（不发邮件），退出后能重新登录",
-        "新建习惯、每日任务、待办；勾选待办后顶栏的经验和金币增加，关掉应用再打开数值不丢",
-        "新建一个 10 金币的自定义奖励并兑换，金币减少 10；金币不够时兑换失败",
-        "给待办加清单子项和标签，按标签筛选只显示带这个标签的任务",
-        "新建队伍并在队伍聊天里发一条消息；在另一个窗口打开队伍页面能看到这条消息"
-      ],
-      "warmup": false
-    },
-    {
-      "id": "cryptpad",
-      "name": "CryptPad",
-      "upstream": "https://github.com/cryptpad/cryptpad",
-      "tier": "B",
-      "features": [
-        "注册账号（用户名 + 密码）并登录；退出后再用同一账号登录，云盘里的文档都在",
-        "新建富文本文档，输入文字并设置加粗、列表等格式；关闭应用重开后从云盘打开，内容还在",
-        "两个窗口登录同一账号、打开同一文档，一边输入另一边实时出现",
-        "新建电子表格，填几个数并写求和公式，重开后数据和计算结果都在",
-        "新建看板，加列和卡片并把卡片拖到另一列，另一个窗口实时看到变化"
-      ],
-      "warmup": false
-    },
-    {
-      "id": "actual-budget",
-      "name": "Actual Budget",
-      "upstream": "https://github.com/actualbudget/actual",
-      "tier": "B",
-      "features": [
-        "首次打开设置服务器密码并登录（服务器就是应用自带的后端，不用填地址），退出后要输密码才能再进；不能选「Don't use a server」",
-        "新建预算、添加账户、录入交易，按分类分配预算，余额结转到下个月",
-        "导入 CSV 或 OFX 交易文件",
-        "报表（净资产、现金流）正常显示",
-        "文件列表里这个预算显示为已同步；关闭文件并删除本机副本，再从文件列表下载打开，账户和交易都还在"
-      ],
-      "warmup": false
-    },
-    {
-      "id": "unleash",
-      "name": "Unleash",
-      "upstream": "https://github.com/Unleash/unleash",
-      "tier": "B",
-      "features": [
-        "用默认管理员 admin / unleash4all 登录",
-        "在 Default 项目里新建功能开关，在 development 环境里打开、关闭",
-        "添加 Gradual rollout 策略并设置百分比，再加约束 userId IN [指定值]",
-        "在 Playground 输入上下文，看到开关的计算结果",
-        "创建 API 令牌"
-      ],
-      "warmup": false
-    },
-    {
-      "id": "ghostfolio",
-      "name": "Ghostfolio",
-      "upstream": "https://github.com/ghostfolio/ghostfolio",
-      "tier": "B",
-      "features": [
-        "点 Get started 生成安全令牌，退出后用令牌重新登录；第一个用户自动成为管理员",
-        "新建账户，添加买入、卖出交易（股票、ETF）",
-        "总览显示持仓、市值和收益",
-        "导出 JSON 后删除一条交易，再导入恢复",
-        "分析页图表正常显示"
+        "首次打开按引导注册管理员（不需要邮件验证）并创建组织和工作区",
+        "新建链接问卷，加单选、评分、开放文本三道题并发布",
+        "在应用里打开问卷链接（另一个窗口），填写并提交两份答卷",
+        "问卷汇总页显示答卷数和每道题的统计，答卷列表能看到每份答卷的内容",
+        "按某道题的答案筛选答卷，再把答卷导出为 CSV"
       ],
       "warmup": false
     },
@@ -340,15 +559,93 @@
       "warmup": false
     },
     {
-      "id": "spacedeck",
-      "name": "Spacedeck",
-      "upstream": "https://github.com/spacedeck/spacedeck-open",
+      "id": "pokemon-showdown",
+      "name": "Pokémon Showdown",
+      "upstream": "https://github.com/smogon/pokemon-showdown",
       "tier": "B",
       "features": [
-        "用邀请码（默认 top-sekrit）注册登录，新建空间",
-        "在空间里加文字、便签、形状，上传图片，并能移动、缩放",
-        "两个窗口打开同一空间，改动实时同步",
-        "新建文件夹整理空间"
+        "两个窗口用不同名字进入",
+        "一方发起随机对战，另一方接受",
+        "双方选招式，回合结算正确显示",
+        "在大厅聊天室发消息，对方看到"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "kener",
+      "name": "Kener",
+      "upstream": "https://github.com/rajnandan1/kener",
+      "tier": "B",
+      "features": [
+        "管理员登录",
+        "新建对测试接口的 HTTP 监控",
+        "状态页显示可用率",
+        "登记一次故障并在状态页显示"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "colanode",
+      "name": "Colanode",
+      "upstream": "https://github.com/colanode/colanode",
+      "tier": "B",
+      "features": [
+        "注册登录并建工作区",
+        "两个窗口在频道里实时聊天",
+        "新建文档并协同编辑",
+        "建一个数据库视图并加几行"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "worklenz",
+      "name": "Worklenz",
+      "upstream": "https://github.com/Worklenz/worklenz",
+      "tier": "B",
+      "features": [
+        "注册登录",
+        "新建项目和任务",
+        "在看板、列表、甘特之间切换",
+        "记录工时并在报表里看到"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "gladys",
+      "name": "Gladys",
+      "upstream": "https://github.com/GladysAssistant/Gladys",
+      "tier": "B",
+      "features": [
+        "首次启动创建账号",
+        "新建房间和一个虚拟设备",
+        "建场景：定时把设备打开",
+        "仪表盘实时显示设备状态"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "usertour",
+      "name": "Usertour",
+      "upstream": "https://github.com/usertour/usertour",
+      "tier": "B",
+      "features": [
+        "注册登录",
+        "新建一个三步引导流程",
+        "测试页满足条件时弹出引导",
+        "看到这次引导的完成情况"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "coraltalk",
+      "name": "Coral Talk",
+      "upstream": "https://github.com/coralproject/talk",
+      "tier": "B",
+      "features": [
+        "安装时建站点和管理员",
+        "测试文章页发评论和回复",
+        "另一个窗口里新评论实时出现",
+        "在审核队列里拒绝一条评论"
       ],
       "warmup": false
     },
@@ -367,16 +664,1036 @@
       "warmup": false
     },
     {
+      "id": "maxun",
+      "name": "Maxun",
+      "upstream": "https://github.com/getmaxun/maxun",
+      "tier": "B",
+      "features": [
+        "注册登录",
+        "对测试页录制一个抓取列表的机器人",
+        "运行后得到表格数据并导出 CSV",
+        "设成定时运行"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "documenso",
+      "name": "Documenso",
+      "upstream": "https://github.com/documenso/documenso",
+      "tier": "B",
+      "features": [
+        "首次打开用本机账号登录（不依赖邮件），上传一个 PDF 新建文档",
+        "把自己加为签署人，放签名、姓名、日期字段，发送时选不发邮件；在文档列表点签署，手写签名后完成",
+        "再建一份有两个签署人的文档：在另一个窗口打开第二个签署人的签署链接并签完，文档状态变为已完成",
+        "下载已完成的 PDF：签名、姓名、日期在对应位置，末尾附签署证书页，用 PDF 阅读器能看到文档带数字签名",
+        "文档的审计日志列出创建、发送、打开、签署、完成各步"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "nodebb",
+      "name": "NodeBB",
+      "upstream": "https://github.com/NodeBB/NodeBB",
+      "tier": "B",
+      "features": [
+        "安装时创建管理员",
+        "建版块，发主题和回复",
+        "两个窗口里新回复实时出现",
+        "给另一个用户发私信并收到通知"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "unleash",
+      "name": "Unleash",
+      "upstream": "https://github.com/Unleash/unleash",
+      "tier": "B",
+      "features": [
+        "用默认管理员 admin / unleash4all 登录",
+        "在 Default 项目里新建功能开关，在 development 环境里打开、关闭",
+        "添加 Gradual rollout 策略并设置百分比，再加约束 userId IN [指定值]",
+        "在 Playground 输入上下文，看到开关的计算结果",
+        "创建 API 令牌"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "habitica",
+      "name": "Habitica",
+      "upstream": "https://github.com/HabitRPG/habitica",
+      "tier": "B",
+      "features": [
+        "用用户名、邮箱和密码注册本地账号（不发邮件），退出后能重新登录",
+        "新建习惯、每日任务、待办；勾选待办后顶栏的经验和金币增加，关掉应用再打开数值不丢",
+        "新建一个 10 金币的自定义奖励并兑换，金币减少 10；金币不够时兑换失败",
+        "给待办加清单子项和标签，按标签筛选只显示带这个标签的任务",
+        "新建队伍并在队伍聊天里发一条消息；在另一个窗口打开队伍页面能看到这条消息"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "automatisch",
+      "name": "Automatisch",
+      "upstream": "https://github.com/automatisch/automatisch",
+      "tier": "B",
+      "features": [
+        "首次创建管理员",
+        "建流程：网络钩子触发后格式化数据",
+        "调用钩子后执行记录里出现这次运行",
+        "建一个定时触发的流程并按时运行"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "rybbit",
+      "name": "Rybbit",
+      "upstream": "https://github.com/rybbit-io/rybbit",
+      "tier": "B",
+      "features": [
+        "注册登录",
+        "添加网站并拿到跟踪脚本",
+        "打开测试页，实时面板出现访问",
+        "按页面、来源等维度筛选"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "sparkyfitness",
+      "name": "SparkyFitness",
+      "upstream": "https://github.com/CodeWithCJ/SparkyFitness",
+      "tier": "B",
+      "features": [
+        "注册登录",
+        "记录一天的三餐和热量",
+        "记录运动和体重",
+        "按周查看报表"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "xyops",
+      "name": "xyOps",
+      "upstream": "https://github.com/pixlcore/xyops",
+      "tier": "B",
+      "features": [
+        "管理员登录",
+        "新建任务并按计划执行",
+        "建一个串起两个任务的工作流并运行",
+        "实时日志和历史记录"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "homarr",
+      "name": "Homarr",
+      "upstream": "https://github.com/homarr-labs/homarr",
+      "tier": "B",
+      "features": [
+        "首次引导创建管理员",
+        "新建看板，加入应用、书签、时钟等组件并调整布局",
+        "添加一个指向 https://github.com 的应用磁贴，1 分钟内显示在线；指向一个不存在的地址显示离线",
+        "多个看板之间切换，设为首页",
+        "新建用户并加入一个组，给该组授予某看板的权限，用新用户登录后只能看到这个看板"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "padloc",
+      "name": "Padloc",
+      "upstream": "https://github.com/padloc/padloc",
+      "tier": "B",
+      "features": [
+        "注册账号并设主密码",
+        "新建保险库和一个登录条目",
+        "锁定后用主密码解锁，条目还在",
+        "生成一个随机密码"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "namviek",
+      "name": "Namviek",
+      "upstream": "https://github.com/hudy9x/namviek",
+      "tier": "B",
+      "features": [
+        "注册登录",
+        "新建项目和任务",
+        "在看板和日历视图之间切换",
+        "两个窗口里改动实时同步"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "litlyx",
+      "name": "Litlyx",
+      "upstream": "https://github.com/Litlyx/litlyx",
+      "tier": "B",
+      "features": [
+        "注册登录并建项目",
+        "测试页上报访问和一个自定义事件",
+        "实时面板看到",
+        "自定义事件报表里看到"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "cytube",
+      "name": "CyTube",
+      "upstream": "https://github.com/calzoneman/sync",
+      "tier": "B",
+      "features": [
+        "注册并建频道",
+        "把一个视频直链加入播放列表",
+        "两个窗口进同一频道，播放进度同步",
+        "频道里聊天"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "norish",
+      "name": "Norish",
+      "upstream": "https://github.com/norish-recipes/norish",
+      "tier": "B",
+      "features": [
+        "注册登录",
+        "手动新建一份菜谱",
+        "把菜谱排进周菜单，生成购物清单",
+        "两个窗口里勾选购物清单，实时同步"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "trudesk",
+      "name": "Trudesk",
+      "upstream": "https://github.com/polonel/trudesk",
+      "tier": "B",
+      "features": [
+        "安装时建管理员",
+        "客户账号提交工单",
+        "客服分配、回复、改状态",
+        "另一个窗口里工单实时更新"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "swetrix",
+      "name": "Swetrix",
+      "upstream": "https://github.com/Swetrix/swetrix",
+      "tier": "B",
+      "features": [
+        "注册登录",
+        "添加项目，测试页上报访问",
+        "实时面板看到访问",
+        "测试页抛一个错误，报错页记录到"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "spacedeck",
+      "name": "Spacedeck",
+      "upstream": "https://github.com/spacedeck/spacedeck-open",
+      "tier": "B",
+      "features": [
+        "用邀请码（默认 top-sekrit）注册登录，新建空间",
+        "在空间里加文字、便签、形状，上传图片，并能移动、缩放",
+        "两个窗口打开同一空间，改动实时同步",
+        "新建文件夹整理空间"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "reactiveresume",
+      "name": "Reactive Resume",
+      "upstream": "https://github.com/reactive-resume/reactive-resume",
+      "tier": "B",
+      "features": [
+        "注册登录",
+        "新建简历并填写各个分区",
+        "切换模板，预览随之改变",
+        "导出 PDF",
+        "公开简历并在应用里打开公开链接"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "karakeep",
+      "name": "Karakeep",
+      "upstream": "https://github.com/karakeep-app/karakeep",
+      "tier": "B",
+      "features": [
+        "注册登录",
+        "保存网页链接后，后台抓取完成就显示网页标题、描述和封面图（不要求网页截图）",
+        "保存文字笔记和图片",
+        "加标签，放进列表",
+        "搜索结果能匹配书签标题和正文"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "actual-budget",
+      "name": "Actual Budget",
+      "upstream": "https://github.com/actualbudget/actual",
+      "tier": "B",
+      "features": [
+        "首次打开设置服务器密码并登录（服务器就是应用自带的后端，不用填地址），退出后要输密码才能再进；不能选「Don't use a server」",
+        "新建预算、添加账户、录入交易，按分类分配预算，余额结转到下个月",
+        "导入 CSV 或 OFX 交易文件",
+        "报表（净资产、现金流）正常显示",
+        "文件列表里这个预算显示为已同步；关闭文件并删除本机副本，再从文件列表下载打开，账户和交易都还在"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "wikijs",
+      "name": "Wiki.js",
+      "upstream": "https://github.com/requarks/wiki",
+      "tier": "B",
+      "features": [
+        "首次安装创建管理员",
+        "用 Markdown 编辑器新建页面并发布",
+        "页面树导航到新页面",
+        "搜索找到页面",
+        "查看历史并恢复旧版本"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "node-red",
+      "name": "Node-RED",
+      "upstream": "https://github.com/node-red/node-red",
+      "tier": "B",
+      "features": [
+        "编辑器里拖入 inject 和 debug 节点连线、部署，点 inject 在调试面板看到输出",
+        "加 function 节点改写消息（代码编辑器能正常输入），输出正确",
+        "用 http request 节点请求外网接口，调试面板显示返回内容",
+        "导出流程为 JSON 再导入，流程一致",
+        "重开应用后已部署的流程还在"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "linkwarden",
+      "name": "Linkwarden",
+      "upstream": "https://github.com/linkwarden/linkwarden",
+      "tier": "B",
+      "features": [
+        "注册账号（用户名 + 密码）并登录",
+        "新建集合和子集合，添加书签并填写名称、描述、标签；按标签筛选、按关键字搜索都能找到它",
+        "上传一张本地图片和一个 PDF 作为书签：图片在列表里有预览图，两者点开都能在应用里查看",
+        "导入浏览器导出的书签 HTML 文件，书签按原来的文件夹出现在集合里",
+        "把集合共享给另一个注册用户并只给查看权限，换那个账号登录后能看到集合但不能编辑；把集合设为公开，退出登录后在应用里打开公开链接能只读浏览"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "kutt",
+      "name": "Kutt",
+      "upstream": "https://github.com/thedevs-network/kutt",
+      "tier": "B",
+      "features": [
+        "首次打开创建管理员并登录",
+        "输入长链接生成短链接，在应用里打开这个短链接会跳到原地址",
+        "自定义短链后缀；给短链设密码，打开时先要求输入密码",
+        "在列表里查看、编辑、删除自己的短链接",
+        "打开过的短链在统计页显示访问次数"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "evershop",
+      "name": "EverShop",
+      "upstream": "https://github.com/evershopcommerce/evershop",
+      "tier": "B",
+      "features": [
+        "安装时创建管理员",
+        "后台新建分类和带图片的商品",
+        "前台浏览商品、加入购物车、货到付款结账",
+        "后台看到这张订单并改状态"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "kaneo",
+      "name": "Kaneo",
+      "upstream": "https://github.com/usekaneo/kaneo",
+      "tier": "B",
+      "features": [
+        "注册登录并建工作区",
+        "新建项目和任务",
+        "看板上拖动任务改状态",
+        "两个窗口打开同一看板，改动实时同步"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "heyform",
+      "name": "HeyForm",
+      "upstream": "https://github.com/heyform/heyform",
+      "tier": "B",
+      "features": [
+        "注册登录",
+        "新建一个三题的表单",
+        "在另一个窗口作答",
+        "结果页看到答卷并导出"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "tiddlywiki",
+      "name": "TiddlyWiki",
+      "upstream": "https://github.com/TiddlyWiki/TiddlyWiki5",
+      "tier": "B",
+      "features": [
+        "打开应用即是服务器版维基（侧栏有同步状态图标，不是单文件版的「保存」按钮）",
+        "新建、编辑、删除条目（含标签）后同步状态显示已保存；应用数据目录 tiddlers/ 下对应的 .tid 文件随之新建、更新、删除",
+        "两个窗口：窗口 A 新建条目，窗口 B 从服务器获取更新后出现该条目",
+        "拖入一张图片，作为单独文件保存，关闭所有窗口重开后仍正常显示",
+        "按标签查看，搜索能找到条目内容"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "opensign",
+      "name": "OpenSign",
+      "upstream": "https://github.com/OpenSignLabs/OpenSign",
+      "tier": "B",
+      "features": [
+        "注册登录",
+        "上传 PDF 并放签名域",
+        "另一个账号在另一个窗口签署",
+        "下载签好的 PDF"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "yn",
+      "name": "Yank Note",
+      "upstream": "https://github.com/purocean/yn",
+      "tier": "B",
+      "features": [
+        "新建笔记并编辑 Markdown，实时预览",
+        "新建文件夹、重命名、删除文件",
+        "全文搜索找到笔记",
+        "内置终端执行命令"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "rallly",
+      "name": "Rallly",
+      "upstream": "https://github.com/lukevella/rallly",
+      "tier": "B",
+      "features": [
+        "首次打开即以本机所有者身份进入（不依赖邮件），新建日期投票并选多个候选时间",
+        "在另一个窗口打开分享链接，以新参与者名字投票",
+        "发起人看到投票汇总并选定最终时间",
+        "在投票下留言评论"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "vanblog",
+      "name": "VanBlog",
+      "upstream": "https://github.com/Mereithhh/vanblog",
+      "tier": "B",
+      "features": [
+        "初始化管理员",
+        "写一篇文章并发布",
+        "前台看到文章，发一条评论",
+        "上传图片插入文章"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "itsaplan",
+      "name": "itsaplan",
+      "upstream": "https://github.com/croffasia/itsaplan",
+      "tier": "B",
+      "features": [
+        "注册登录并建工作区",
+        "新建项目和议题",
+        "看板拖动议题改状态",
+        "新建一个周期并加入议题"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "excalidash",
+      "name": "ExcaliDash",
+      "upstream": "https://github.com/ZimengXiong/ExcaliDash",
+      "tier": "B",
+      "features": [
+        "登录",
+        "新建、重命名白板并放进文件夹",
+        "画图后自动保存，重开还在",
+        "两个窗口打开同一张白板协同绘制"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "bulwark",
+      "name": "Bulwark Webmail",
+      "upstream": "https://github.com/bulwarkmail/webmail",
+      "tier": "B",
+      "features": [
+        "用账号 A 登录收件箱",
+        "写一封带附件的富文本邮件发给账号 B",
+        "另一个窗口登录 B，收到并回复",
+        "按关键字搜索邮件；新建一个日历事件"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "haven",
+      "name": "Haven",
+      "upstream": "https://github.com/ancsemi/Haven",
+      "tier": "B",
+      "features": [
+        "两个账号注册",
+        "建服务器和频道",
+        "两个窗口实时聊天、发图片",
+        "私信对方"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "homegallery",
+      "name": "HomeGallery",
+      "upstream": "https://github.com/xemle/home-gallery",
+      "tier": "B",
+      "features": [
+        "指定照片文件夹并完成索引",
+        "按年份浏览时间线",
+        "视频有预览",
+        "加标签后按标签搜索"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "fluidcalendar",
+      "name": "FluidCalendar",
+      "upstream": "https://github.com/dotnetfactory/fluid-calendar",
+      "tier": "B",
+      "features": [
+        "注册登录",
+        "新建日历事件",
+        "新建任务并自动排进空档",
+        "拖动事件改时间"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "umami",
+      "name": "Umami",
+      "upstream": "https://github.com/umami-software/umami",
+      "tier": "C",
+      "features": [
+        "用默认管理员登录",
+        "添加网站并拿到跟踪脚本",
+        "打开嵌了脚本的测试页，实时面板出现这次访问",
+        "按时间、页面、来源筛选报表"
+      ],
+      "warmup": false
+    },
+    {
       "id": "convertx",
       "name": "ConvertX",
       "upstream": "https://github.com/C4illin/ConvertX",
-      "tier": "B",
+      "tier": "C",
       "features": [
         "注册登录",
         "PNG 转 WebP（vips 或 ffmpeg）并下载结果",
         "Markdown 转 DOCX（pandoc）",
         "MP4 转 MP3（ffmpeg）",
         "历史记录里看到转换过的文件并能重新下载"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "termix",
+      "name": "Termix",
+      "upstream": "https://github.com/Termix-SSH/Termix",
+      "tier": "C",
+      "features": [
+        "创建管理员并登录",
+        "添加一台主机（本机 sshd）",
+        "打开终端执行命令",
+        "在文件管理里上传、下载一个文件"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "ghostfolio",
+      "name": "Ghostfolio",
+      "upstream": "https://github.com/ghostfolio/ghostfolio",
+      "tier": "C",
+      "features": [
+        "点 Get started 生成安全令牌，退出后用令牌重新登录；第一个用户自动成为管理员",
+        "新建账户，添加买入、卖出交易（股票、ETF）",
+        "总览显示持仓、市值和收益",
+        "导出 JSON 后删除一条交易，再导入恢复",
+        "分析页图表正常显示"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "browserquest",
+      "name": "BrowserQuest",
+      "upstream": "https://github.com/mozilla/BrowserQuest",
+      "tier": "C",
+      "features": [
+        "输入名字进入地图，点击移动角色",
+        "打怪或开宝箱拿到装备，装备后外观变化",
+        "两个窗口用不同名字进入同一世界，能看见对方走动",
+        "聊天消息两边都收到",
+        "角色死亡后能复活继续"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "flame",
+      "name": "Flame",
+      "upstream": "https://github.com/pawelmalak/flame",
+      "tier": "C",
+      "features": [
+        "新增、编辑、删除应用",
+        "新建书签分类并添加书签",
+        "搜索栏输入关键字过滤应用和书签",
+        "关掉应用再打开，数据和主题设置都还在"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "thelounge",
+      "name": "The Lounge",
+      "upstream": "https://github.com/thelounge/thelounge",
+      "tier": "C",
+      "features": [
+        "添加 IRC 网络（如 Libera.Chat）并连接成功",
+        "加入频道，收发消息",
+        "关掉所有窗口再打开，之前加入的网络和频道自动重连，刚才的聊天记录还在",
+        "在应用里再添加一个连到同一网络的连接（换一个昵称），两个昵称互发私聊能收到",
+        "改设置（如主题）后保存生效"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "send",
+      "name": "Send",
+      "upstream": "https://github.com/timvisee/send",
+      "tier": "C",
+      "features": [
+        "选文件上传，得到分享链接",
+        "应用内提供打开分享链接的入口，在另一个窗口打开链接下载，文件内容和原文件一致",
+        "设下载次数为 1，下载一次后链接失效；过期时间设 5 分钟，到期后失效",
+        "给分享加密码，不输密码打不开"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "cronicle",
+      "name": "Cronicle",
+      "upstream": "https://github.com/jhuckaby/Cronicle",
+      "tier": "C",
+      "features": [
+        "用默认管理员登录",
+        "新建一个 Shell 插件任务，设为每分钟运行",
+        "立即运行任务，实时看到日志",
+        "在历史里看到运行记录；暂停后不再自动运行"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "logio",
+      "name": "log.io",
+      "upstream": "https://github.com/NarrativeScience-old/log.io",
+      "tier": "C",
+      "features": [
+        "往被监视的日志文件追加一行，页面实时出现",
+        "按流和来源筛选",
+        "开两个面板并排看不同的流"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "zipline",
+      "name": "Zipline",
+      "upstream": "https://github.com/diced/zipline",
+      "tier": "C",
+      "features": [
+        "首次创建管理员并登录后台",
+        "网页上传文件和图片，得到访问链接并能打开",
+        "创建短链接，在应用内打开短链接能跳到原地址",
+        "文件列表里搜索、删除文件，查看统计",
+        "新建文件夹整理文件"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "ethercalc",
+      "name": "EtherCalc",
+      "upstream": "https://github.com/audreyt/ethercalc",
+      "tier": "C",
+      "features": [
+        "新建表格，输入数字和公式并得到正确结果",
+        "两个窗口打开同一张表，一边的修改另一边实时看到",
+        "关掉应用再打开，表格内容还在",
+        "导出 CSV"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "voidauth",
+      "name": "VoidAuth",
+      "upstream": "https://github.com/voidauth/voidauth",
+      "tier": "C",
+      "features": [
+        "首次启动创建管理员",
+        "新建一个 OIDC 客户端",
+        "测试页发起登录，授权后拿到用户信息",
+        "新建用户并加入组"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "nightscout",
+      "name": "Nightscout",
+      "upstream": "https://github.com/nightscout/cgm-remote-monitor",
+      "tier": "C",
+      "features": [
+        "首次配置",
+        "用接口写入几条模拟血糖数据",
+        "曲线实时更新",
+        "报表页看到这段数据"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "chibisafe",
+      "name": "chibisafe",
+      "upstream": "https://github.com/chibisafe/chibisafe",
+      "tier": "C",
+      "features": [
+        "创建管理员并登录",
+        "上传图片和视频，生成缩略图",
+        "得到访问链接并在应用里打开",
+        "新建相册整理文件，加标签后能搜到"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "yuvomi",
+      "name": "Yuvomi",
+      "upstream": "https://github.com/ulsklyc/yuvomi",
+      "tier": "C",
+      "features": [
+        "建家庭账号并添加一个成员",
+        "新建任务和购物清单",
+        "在共享日历里加事件",
+        "用另一个成员登录能看到同样的内容"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "mstream",
+      "name": "mStream",
+      "upstream": "https://github.com/IrosTheBeggar/mStream",
+      "tier": "C",
+      "features": [
+        "指定音乐文件夹并完成扫描",
+        "按专辑、艺术家浏览",
+        "播放一首 MP3、切到下一首",
+        "新建播放列表并加入歌曲，重开后还在"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "palmr",
+      "name": "Palmr",
+      "upstream": "https://github.com/kyantech/Palmr",
+      "tier": "C",
+      "features": [
+        "首次创建管理员",
+        "上传文件并建分享，设密码和到期时间",
+        "在应用里打开分享链接，输入密码后下载",
+        "建反向分享收到一个文件"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "pigallery2",
+      "name": "PiGallery 2",
+      "upstream": "https://github.com/bpatrik/pigallery2",
+      "tier": "C",
+      "features": [
+        "用默认管理员登录，图库目录指向应用自带的示例照片（或设置里指定的目录），扫描后按文件夹浏览缩略图",
+        "打开大图，左右切换，查看 EXIF 信息",
+        "按文件名、日期搜索照片",
+        "生成分享链接，退出登录后在应用里打开能查看"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "traduora",
+      "name": "Traduora",
+      "upstream": "https://github.com/ever-co/ever-traduora",
+      "tier": "C",
+      "features": [
+        "注册登录",
+        "新建项目并添加两种语言",
+        "导入一份 JSON 词条并翻译",
+        "导出为另一种格式"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "dddforum",
+      "name": "DDD Forum",
+      "upstream": "https://github.com/stemmlerjs/ddd-forum",
+      "tier": "C",
+      "features": [
+        "注册登录",
+        "发帖并评论",
+        "投票后帖子排序变化",
+        "查看个人主页"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "talivia",
+      "name": "Talivia",
+      "upstream": "https://github.com/talivia-group/talivia",
+      "tier": "C",
+      "features": [
+        "注册登录",
+        "添加网站，测试页上报访问",
+        "手工录入一笔收入事件",
+        "报表里看到收入归因到来源"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "transferzip",
+      "name": "transfer.zip",
+      "upstream": "https://github.com/robinkarlberg/transfer.zip-web",
+      "tier": "C",
+      "features": [
+        "注册登录",
+        "上传文件得到下载链接",
+        "在应用里打开链接下载",
+        "设下载次数为 1，下载一次后链接失效"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "timeoff",
+      "name": "TimeOff.Management",
+      "upstream": "https://github.com/timeoff-management/timeoff-management-application",
+      "tier": "C",
+      "features": [
+        "注册公司并成为管理员",
+        "添加部门和员工",
+        "员工提交请假，经理批准后日历上显示",
+        "查看员工的剩余假期"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "nextchat",
+      "name": "NextChat",
+      "upstream": "https://github.com/ChatGPTNextWeb/NextChat",
+      "tier": "C",
+      "features": [
+        "在设置里填接口地址和密钥",
+        "发消息，回复逐字流式出现",
+        "新建、重命名、删除会话，重开后会话还在",
+        "导出一段对话"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "pairdrop",
+      "name": "PairDrop",
+      "upstream": "https://github.com/schlagmichdoch/PairDrop",
+      "tier": "C",
+      "features": [
+        "两个窗口互相出现在设备列表里",
+        "窗口 A 发一个文件，窗口 B 收到且内容一致",
+        "发一段文字消息，对方收到",
+        "改设备显示名，对方列表里随之变化"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "blinko",
+      "name": "Blinko",
+      "upstream": "https://github.com/blinkospace/blinko",
+      "tier": "C",
+      "features": [
+        "注册登录",
+        "记一条带 #标签 的笔记",
+        "给笔记附一张图片",
+        "按标签和关键字筛选",
+        "归档一条笔记，删除另一条后能从回收站恢复"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "idurar",
+      "name": "IDURAR",
+      "upstream": "https://github.com/idurar/idurar-erp-crm",
+      "tier": "C",
+      "features": [
+        "管理员登录",
+        "新建客户和报价",
+        "把报价转成发票并登记收款",
+        "下载发票 PDF"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "xiaojusurvey",
+      "name": "XIAOJUSURVEY",
+      "upstream": "https://github.com/didi/xiaoju-survey",
+      "tier": "C",
+      "features": [
+        "注册登录",
+        "新建问卷，加多种题型和跳转逻辑",
+        "发布后在另一个窗口作答",
+        "统计页看到答卷"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "tileserver",
+      "name": "TileServer GL",
+      "upstream": "https://github.com/maptiler/tileserver-gl",
+      "tier": "C",
+      "features": [
+        "加载随包的 MBTiles 样例",
+        "在页面里浏览矢量地图并缩放",
+        "请求一张栅格瓦片 PNG 并显示",
+        "切换到另一个样式"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "whitebophir",
+      "name": "WBO whiteboard",
+      "upstream": "https://github.com/lovasoa/whitebophir",
+      "tier": "C",
+      "features": [
+        "画笔、直线、矩形、文字工具都能画",
+        "橡皮擦可用",
+        "两个窗口打开同名白板，一边画另一边实时出现",
+        "画完等两三秒再关，重开后白板内容还在",
+        "把白板下载为 SVG 图片"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "bytestash",
+      "name": "ByteStash",
+      "upstream": "https://github.com/jordan-dalby/ByteStash",
+      "tier": "C",
+      "features": [
+        "注册第一个账号并登录",
+        "新建片段：标题、描述、多个代码文件，语法高亮正确",
+        "编辑、删除片段，重开应用后数据还在",
+        "按分类筛选、按关键字搜索",
+        "生成分享链接；退出登录后在应用里打开该链接，能只读查看且不能编辑"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "portracker",
+      "name": "Portracker",
+      "upstream": "https://github.com/mostafa-wahied/portracker",
+      "tier": "C",
+      "features": [
+        "打开即列出本机监听的端口和进程",
+        "启动一个新服务后列表里出现它的端口",
+        "给端口加备注、隐藏端口，重开后保持",
+        "按端口或进程名搜索"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "matterwiki",
+      "name": "Matterwiki",
+      "upstream": "https://github.com/Matterwiki/Matterwiki",
+      "tier": "C",
+      "features": [
+        "首次启动创建管理员",
+        "新建主题并在其中写文章",
+        "编辑文章后能查看历史版本",
+        "搜索找到文章"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "cloudcmd",
+      "name": "Cloud Commander",
+      "upstream": "https://github.com/coderaiser/cloudcmd",
+      "tier": "C",
+      "features": [
+        "双栏浏览目录，进入子目录、返回上级",
+        "新建文件和文件夹、重命名、删除",
+        "在两栏之间复制、移动文件",
+        "用内置编辑器打开文本文件，修改后保存",
+        "把本机文件上传到当前目录"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "accountill",
+      "name": "Accountill",
+      "upstream": "https://github.com/panshak/accountill",
+      "tier": "C",
+      "features": [
+        "注册登录",
+        "新建客户和发票",
+        "登记一笔收款，发票状态变化",
+        "仪表盘显示收入"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "jobsync",
+      "name": "JobSync",
+      "upstream": "https://github.com/Gsync/jobsync",
+      "tier": "C",
+      "features": [
+        "注册登录",
+        "记录一条投递（公司、岗位）",
+        "改申请状态并安排面试",
+        "统计面板随之变化"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "snippetbox",
+      "name": "Snippet Box",
+      "upstream": "https://github.com/pawelmalak/snippet-box",
+      "tier": "C",
+      "features": [
+        "新建带语言和标签的片段，代码高亮显示",
+        "按标签筛选、按关键字搜索",
+        "置顶片段显示在首页",
+        "编辑、删除片段，重开后改动还在"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "jingo",
+      "name": "Jingo",
+      "upstream": "https://github.com/claudioc/jingo",
+      "tier": "C",
+      "features": [
+        "新建页面并保存",
+        "编辑后查看历史和两个版本的差异",
+        "恢复到旧版本",
+        "搜索找到页面"
       ],
       "warmup": false
     },
@@ -409,168 +1726,66 @@
       "warmup": false
     },
     {
-      "id": "node-red",
-      "name": "Node-RED",
-      "upstream": "https://github.com/node-red/node-red",
+      "id": "linuxdash",
+      "name": "linux-dash",
+      "upstream": "https://github.com/tariqbuilds/linux-dash",
       "tier": "C",
       "features": [
-        "编辑器里拖入 inject 和 debug 节点连线、部署，点 inject 在调试面板看到输出",
-        "加 function 节点改写消息（代码编辑器能正常输入），输出正确",
-        "用 http request 节点请求外网接口，调试面板显示返回内容",
-        "导出流程为 JSON 再导入，流程一致",
-        "重开应用后已部署的流程还在"
+        "打开显示 CPU、内存、磁盘、进程",
+        "数值定时刷新",
+        "切换系统、网络、应用等分组"
       ],
       "warmup": false
     },
     {
-      "id": "etherpad",
-      "name": "Etherpad",
-      "upstream": "https://github.com/ether/etherpad",
+      "id": "invoify",
+      "name": "Invoify",
+      "upstream": "https://github.com/al1abb/invoify",
       "tier": "C",
       "features": [
-        "新建 pad，输入文字并设置加粗、列表等格式",
-        "两个窗口打开同一个 pad，一边输入另一边实时出现",
-        "时间滑块回放历史版本",
-        "导出为 HTML 和纯文本",
-        "聊天框发的消息另一个窗口收到"
+        "填写发票信息和条目，金额自动合计",
+        "实时预览发票",
+        "生成并下载 PDF",
+        "保存为模板，重开后能载入"
       ],
       "warmup": false
     },
     {
-      "id": "kutt",
-      "name": "Kutt",
-      "upstream": "https://github.com/thedevs-network/kutt",
+      "id": "wetty",
+      "name": "WeTTY",
+      "upstream": "https://github.com/butlerx/wetty",
       "tier": "C",
       "features": [
-        "首次打开创建管理员并登录",
-        "输入长链接生成短链接，在应用里打开这个短链接会跳到原地址",
-        "自定义短链后缀；给短链设密码，打开时先要求输入密码",
-        "在列表里查看、编辑、删除自己的短链接",
-        "打开过的短链在统计页显示访问次数"
+        "打开即得到一个 shell 提示符",
+        "执行 ls、echo 等命令并看到输出",
+        "改变窗口大小后终端行列随之调整",
+        "运行 top 这类全屏程序能正常显示和退出"
       ],
       "warmup": false
     },
     {
-      "id": "browserquest",
-      "name": "BrowserQuest",
-      "upstream": "https://github.com/mozilla/BrowserQuest",
+      "id": "ackee",
+      "name": "Ackee",
+      "upstream": "https://github.com/electerious/Ackee",
       "tier": "C",
       "features": [
-        "输入名字进入地图，点击移动角色",
-        "打怪或开宝箱拿到装备，装备后外观变化",
-        "两个窗口用不同名字进入同一世界，能看见对方走动",
-        "聊天消息两边都收到",
-        "角色死亡后能复活继续"
+        "登录",
+        "添加域名，拿到跟踪脚本",
+        "测试页访问后报表里出现",
+        "切换按日、按月的视图"
       ],
       "warmup": false
     },
     {
-      "id": "thelounge",
-      "name": "The Lounge",
-      "upstream": "https://github.com/thelounge/thelounge",
+      "id": "dashdot",
+      "name": "dashdot",
+      "upstream": "https://github.com/MauriceNino/dashdot",
       "tier": "C",
       "features": [
-        "添加 IRC 网络（如 Libera.Chat）并连接成功",
-        "加入频道，收发消息",
-        "关掉所有窗口再打开，之前加入的网络和频道自动重连，刚才的聊天记录还在",
-        "在应用里再添加一个连到同一网络的连接（换一个昵称），两个昵称互发私聊能收到",
-        "改设置（如主题）后保存生效"
-      ],
-      "warmup": false
-    },
-    {
-      "id": "send",
-      "name": "Send",
-      "upstream": "https://github.com/timvisee/send",
-      "tier": "C",
-      "features": [
-        "选文件上传，得到分享链接",
-        "应用内提供打开分享链接的入口，在另一个窗口打开链接下载，文件内容和原文件一致",
-        "设下载次数为 1，下载一次后链接失效；过期时间设 5 分钟，到期后失效",
-        "给分享加密码，不输密码打不开"
-      ],
-      "warmup": false
-    },
-    {
-      "id": "zipline",
-      "name": "Zipline",
-      "upstream": "https://github.com/diced/zipline",
-      "tier": "C",
-      "features": [
-        "首次创建管理员并登录后台",
-        "网页上传文件和图片，得到访问链接并能打开",
-        "创建短链接，在应用内打开短链接能跳到原地址",
-        "文件列表里搜索、删除文件，查看统计",
-        "新建文件夹整理文件"
-      ],
-      "warmup": false
-    },
-    {
-      "id": "bytestash",
-      "name": "ByteStash",
-      "upstream": "https://github.com/jordan-dalby/ByteStash",
-      "tier": "C",
-      "features": [
-        "注册第一个账号并登录",
-        "新建片段：标题、描述、多个代码文件，语法高亮正确",
-        "编辑、删除片段，重开应用后数据还在",
-        "按分类筛选、按关键字搜索",
-        "生成分享链接；退出登录后在应用里打开该链接，能只读查看且不能编辑"
-      ],
-      "warmup": false
-    },
-    {
-      "id": "pigallery2",
-      "name": "PiGallery 2",
-      "upstream": "https://github.com/bpatrik/pigallery2",
-      "tier": "C",
-      "features": [
-        "用默认管理员登录，图库目录指向应用自带的示例照片（或设置里指定的目录），扫描后按文件夹浏览缩略图",
-        "打开大图，左右切换，查看 EXIF 信息",
-        "按文件名、日期搜索照片",
-        "生成分享链接，退出登录后在应用里打开能查看"
-      ],
-      "warmup": false
-    },
-    {
-      "id": "tiddlywiki",
-      "name": "TiddlyWiki",
-      "upstream": "https://github.com/TiddlyWiki/TiddlyWiki5",
-      "tier": "C",
-      "features": [
-        "打开应用即是服务器版维基（侧栏有同步状态图标，不是单文件版的「保存」按钮）",
-        "新建、编辑、删除条目（含标签）后同步状态显示已保存；应用数据目录 tiddlers/ 下对应的 .tid 文件随之新建、更新、删除",
-        "两个窗口：窗口 A 新建条目，窗口 B 从服务器获取更新后出现该条目",
-        "拖入一张图片，作为单独文件保存，关闭所有窗口重开后仍正常显示",
-        "按标签查看，搜索能找到条目内容"
-      ],
-      "warmup": false
-    },
-    {
-      "id": "whitebophir",
-      "name": "WBO whiteboard",
-      "upstream": "https://github.com/lovasoa/whitebophir",
-      "tier": "C",
-      "features": [
-        "画笔、直线、矩形、文字工具都能画",
-        "橡皮擦可用",
-        "两个窗口打开同名白板，一边画另一边实时出现",
-        "画完等两三秒再关，重开后白板内容还在",
-        "把白板下载为 SVG 图片"
-      ],
-      "warmup": false
-    },
-    {
-      "id": "cloudcmd",
-      "name": "Cloud Commander",
-      "upstream": "https://github.com/coderaiser/cloudcmd",
-      "tier": "C",
-      "features": [
-        "双栏浏览目录，进入子目录、返回上级",
-        "新建文件和文件夹、重命名、删除",
-        "在两栏之间复制、移动文件",
-        "用内置编辑器打开文本文件，修改后保存",
-        "把本机文件上传到当前目录"
+        "打开即显示 CPU、内存、磁盘、网络部件",
+        "数值随后端推送实时变化",
+        "在配置里隐藏一个部件，重开应用后仍隐藏",
+        "切换深浅色主题"
       ],
       "warmup": false
     },
@@ -602,15 +1817,15 @@
       "warmup": false
     },
     {
-      "id": "tasks-md",
-      "name": "Tasks.md",
-      "upstream": "https://github.com/BaldissaraMatheus/Tasks.md",
+      "id": "chronoframe",
+      "name": "ChronoFrame",
+      "upstream": "https://github.com/HoshinoSuzumi/chronoframe",
       "tier": "C",
       "features": [
-        "新建、重命名、删除看板列",
-        "新建卡片并拖到别的列，重开应用后位置不丢",
-        "卡片内容保存为应用数据目录下对应列文件夹里的 .md 文件",
-        "给卡片加标签，并按标签筛选"
+        "创建管理员并登录后台",
+        "上传照片，生成缩略图并显示 EXIF",
+        "按时间浏览",
+        "新建相册并加入照片"
       ],
       "warmup": false
     },
@@ -624,6 +1839,58 @@
         "在应用里打开下载链接，能下载单个文件，也能打包下载 zip",
         "设置下载密码，不输密码不能下载",
         "设为一次性下载，下载一次后再打开链接提示已失效"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "drift",
+      "name": "Drift",
+      "upstream": "https://github.com/MaxLeiter/Drift",
+      "tier": "C",
+      "features": [
+        "注册登录",
+        "新建包含两个文件的片段",
+        "设为私有、公开或密码保护",
+        "在应用里打开分享链接查看"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "dumbassets",
+      "name": "DumbAssets",
+      "upstream": "https://github.com/DumbWareio/DumbAssets",
+      "tier": "C",
+      "features": [
+        "输入 PIN 进入",
+        "新建资产并添加子组件",
+        "上传照片和票据",
+        "保修到期日显示在提醒列表里"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "razzia",
+      "name": "Razzia",
+      "upstream": "https://github.com/Ralex91/Razzia",
+      "tier": "C",
+      "features": [
+        "管理端新建一套题",
+        "开一局，得到房间码",
+        "另外两个窗口用房间码加入",
+        "答题后排行榜实时更新"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "tasks-md",
+      "name": "Tasks.md",
+      "upstream": "https://github.com/BaldissaraMatheus/Tasks.md",
+      "tier": "C",
+      "features": [
+        "新建、重命名、删除看板列",
+        "新建卡片并拖到别的列，重开应用后位置不丢",
+        "卡片内容保存为应用数据目录下对应列文件夹里的 .md 文件",
+        "给卡片加标签，并按标签筛选"
       ],
       "warmup": false
     }
