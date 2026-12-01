@@ -276,6 +276,32 @@
       "warmup": false
     },
     {
+      "id": "jellyfin",
+      "name": "Jellyfin",
+      "upstream": "https://github.com/jellyfin/jellyfin",
+      "tier": "A",
+      "features": [
+        "首次向导创建管理员和媒体库",
+        "扫描出一部电影并显示信息",
+        "直接播放这部电影并拖动进度",
+        "新建用户并限制它能看的媒体库"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "paperless",
+      "name": "Paperless-ngx",
+      "upstream": "https://github.com/paperless-ngx/paperless-ngx",
+      "tier": "A",
+      "features": [
+        "创建管理员并登录",
+        "上传一份扫描 PDF，OCR 完成后能搜到其中的文字",
+        "给文档加标签、通讯方、类型",
+        "建匹配规则，新导入的文档自动打标签"
+      ],
+      "warmup": false
+    },
+    {
       "id": "librechat",
       "name": "LibreChat",
       "upstream": "https://github.com/LibreChat-AI/LibreChat",
@@ -298,6 +324,19 @@
         "建频道，两个窗口实时聊天",
         "私信、讨论串、表情回应",
         "上传一个文件并下载"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "jan",
+      "name": "Jan",
+      "upstream": "https://github.com/janhq/jan",
+      "tier": "A",
+      "features": [
+        "看到随包的模型并加载",
+        "发消息，回复流式出现",
+        "新建、重命名、删除会话",
+        "调整温度等参数后生效"
       ],
       "warmup": false
     },
@@ -476,6 +515,19 @@
       "warmup": false
     },
     {
+      "id": "motrix",
+      "name": "Motrix",
+      "upstream": "https://github.com/agalwood/Motrix",
+      "tier": "B",
+      "features": [
+        "添加一个下载链接，进度和速度实时显示",
+        "暂停、继续、删除任务",
+        "完成后在已完成列表里打开文件",
+        "改下载目录和同时下载数"
+      ],
+      "warmup": false
+    },
+    {
       "id": "ghost",
       "name": "Ghost",
       "upstream": "https://github.com/TryGhost/Ghost",
@@ -499,6 +551,32 @@
         "新建一个活动类型",
         "在另一个窗口打开预约页并预约",
         "预约出现在列表里，能改期和取消"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "siyuan",
+      "name": "SiYuan",
+      "upstream": "https://github.com/siyuan-note/siyuan",
+      "tier": "B",
+      "features": [
+        "新建笔记本和文档",
+        "用块编辑标题、列表、代码块",
+        "用 (( 引用另一篇文档的块，反链里出现",
+        "全文搜索找到内容"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "spacedrive",
+      "name": "Spacedrive",
+      "upstream": "https://github.com/spacedriveapp/spacedrive",
+      "tier": "B",
+      "features": [
+        "新建库并添加一个位置（目录）",
+        "索引完成后浏览文件和缩略图",
+        "给文件加标签并按标签查看",
+        "搜索找到文件"
       ],
       "warmup": false
     },
@@ -650,6 +728,19 @@
       "warmup": false
     },
     {
+      "id": "ytdlp",
+      "name": "yt-dlp",
+      "upstream": "https://github.com/yt-dlp/yt-dlp",
+      "tier": "B",
+      "features": [
+        "贴一个网址，列出标题和可选格式",
+        "选格式下载，进度实时显示",
+        "只下载音频存成 MP3",
+        "下载历史里能打开已下载的文件"
+      ],
+      "warmup": false
+    },
+    {
       "id": "uptime-kuma",
       "name": "Uptime Kuma",
       "upstream": "https://github.com/louislam/uptime-kuma",
@@ -660,6 +751,84 @@
         "添加「关键字」监控和 DNS 监控（用公共解析器如 1.1.1.1 查 A 记录）各一个，结果正确；不验 Ping 监控",
         "暂停、恢复、删除监控",
         "新建状态页，选几个监控项发布并能打开"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "vaultwarden",
+      "name": "Vaultwarden",
+      "upstream": "https://github.com/dani-garcia/vaultwarden",
+      "tier": "B",
+      "features": [
+        "注册账号并设主密码",
+        "新建登录条目和安全笔记",
+        "锁定后解锁，条目还在",
+        "建组织并共享一个条目"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "gitea",
+      "name": "Gitea",
+      "upstream": "https://github.com/go-gitea/gitea",
+      "tier": "B",
+      "features": [
+        "安装页完成初始化并创建管理员",
+        "新建仓库并在网页上新建、编辑一个文件",
+        "新建议题并评论",
+        "建分支、改文件、发合并请求并合并"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "joplin",
+      "name": "Joplin",
+      "upstream": "https://github.com/laurent22/joplin",
+      "tier": "B",
+      "features": [
+        "新建笔记本和 Markdown 笔记",
+        "加标签并按标签筛选",
+        "插入一张图片附件",
+        "全文搜索找到笔记"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "photoprism",
+      "name": "PhotoPrism",
+      "upstream": "https://github.com/photoprism/photoprism",
+      "tier": "B",
+      "features": [
+        "管理员登录",
+        "上传照片并完成索引，显示缩略图和 EXIF",
+        "建相册并加入照片",
+        "按日期和关键字搜索"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "insomnia",
+      "name": "Insomnia",
+      "upstream": "https://github.com/Kong/insomnia",
+      "tier": "B",
+      "features": [
+        "新建集合和请求，对应用自带测试接口发 GET、POST",
+        "用环境变量替换地址",
+        "查看响应体、头和耗时",
+        "重开后集合和历史都在"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "yaak",
+      "name": "Yaak",
+      "upstream": "https://github.com/mountain-loop/yaak",
+      "tier": "B",
+      "features": [
+        "新建工作区和请求，对测试接口发请求",
+        "用环境变量",
+        "发一个 WebSocket 请求并收到消息",
+        "重开后工作区都在"
       ],
       "warmup": false
     },
@@ -754,6 +923,19 @@
         "添加网站并拿到跟踪脚本",
         "打开测试页，实时面板出现访问",
         "按页面、来源等维度筛选"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "kavita",
+      "name": "Kavita",
+      "upstream": "https://github.com/Kareadita/Kavita",
+      "tier": "B",
+      "features": [
+        "首次创建管理员",
+        "添加书库并扫描出一本 EPUB 和一本 CBZ",
+        "阅读 EPUB，关掉再开回到上次的位置",
+        "建书单并加入书"
       ],
       "warmup": false
     },
@@ -902,6 +1084,97 @@
       "warmup": false
     },
     {
+      "id": "hugo",
+      "name": "Hugo",
+      "upstream": "https://github.com/gohugoio/hugo",
+      "tier": "B",
+      "features": [
+        "新建站点并选主题",
+        "新建文章并编辑 Markdown",
+        "预览里随保存自动刷新",
+        "构建出静态文件并能打开"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "tabby",
+      "name": "Tabby",
+      "upstream": "https://github.com/Eugeny/tabby",
+      "tier": "B",
+      "features": [
+        "打开本地终端执行命令",
+        "开多个标签页并分屏",
+        "保存一个 SSH 配置并连上本机",
+        "换主题后保持"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "upstream": "https://github.com/FFmpeg/FFmpeg",
+      "tier": "B",
+      "features": [
+        "选一个视频文件，显示时长、分辨率、编码",
+        "转成另一种格式，进度实时显示，完成后能播放",
+        "按起止时间剪出一段",
+        "抽出音轨存成 MP3"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "memos",
+      "name": "Memos",
+      "upstream": "https://github.com/usememos/memos",
+      "tier": "B",
+      "features": [
+        "首次注册成为管理员",
+        "写一条带 #标签 的备忘",
+        "给备忘附一张图片",
+        "按标签筛选、按关键字搜索"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "rclone",
+      "name": "rclone",
+      "upstream": "https://github.com/rclone/rclone",
+      "tier": "B",
+      "features": [
+        "新建一个本地目录类型的远端",
+        "浏览远端的文件和目录",
+        "把一个目录同步到另一个远端，进度实时显示",
+        "查看传输历史和出错信息"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "whispercpp",
+      "name": "whisper.cpp",
+      "upstream": "https://github.com/ggml-org/whisper.cpp",
+      "tier": "B",
+      "features": [
+        "上传一段英文录音并转写，进度实时显示",
+        "结果带时间戳，可复制",
+        "导出 SRT 字幕",
+        "选择语言转写中文录音"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "upstream": "https://github.com/usebruno/bruno",
+      "tier": "B",
+      "features": [
+        "新建集合和请求，对测试接口发请求",
+        "用环境变量",
+        "写一个断言测试并看到通过",
+        "集合以 .bru 文件存在磁盘上，重开还在"
+      ],
+      "warmup": false
+    },
+    {
       "id": "reactiveresume",
       "name": "Reactive Resume",
       "upstream": "https://github.com/reactive-resume/reactive-resume",
@@ -912,6 +1185,33 @@
         "切换模板，预览随之改变",
         "导出 PDF",
         "公开简历并在应用里打开公开链接"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "logseq",
+      "name": "Logseq",
+      "upstream": "https://github.com/logseq/logseq",
+      "tier": "B",
+      "features": [
+        "新建图谱和页面",
+        "用大纲编辑块并缩进",
+        "用 [[页面]] 链接，反链里出现",
+        "日记页自动生成今天的日期",
+        "重开后内容都在"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "restic",
+      "name": "restic",
+      "upstream": "https://github.com/restic/restic",
+      "tier": "B",
+      "features": [
+        "在本地目录初始化一个备份仓库",
+        "备份一个目录，进度实时显示",
+        "列出快照并浏览其中的文件",
+        "把一个文件恢复到另一个目录"
       ],
       "warmup": false
     },
@@ -958,6 +1258,32 @@
       "warmup": false
     },
     {
+      "id": "navidrome",
+      "name": "Navidrome",
+      "upstream": "https://github.com/navidrome/navidrome",
+      "tier": "B",
+      "features": [
+        "首次创建管理员",
+        "扫描音乐文件夹后按专辑、艺术家浏览",
+        "播放一首歌并切歌",
+        "建播放列表并加入歌曲"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "beekeeper",
+      "name": "Beekeeper Studio",
+      "upstream": "https://github.com/beekeeper-studio/beekeeper-studio",
+      "tier": "B",
+      "features": [
+        "连上示例 SQLite 库并浏览表",
+        "写 SQL 查询并看到结果",
+        "在表格里改一个值并保存",
+        "保存连接和查询，重开还在"
+      ],
+      "warmup": false
+    },
+    {
       "id": "node-red",
       "name": "Node-RED",
       "upstream": "https://github.com/node-red/node-red",
@@ -986,6 +1312,45 @@
       "warmup": false
     },
     {
+      "id": "calibreweb",
+      "name": "Calibre-Web",
+      "upstream": "https://github.com/janeczku/calibre-web",
+      "tier": "B",
+      "features": [
+        "用默认管理员登录并指定书库",
+        "上传一本 EPUB，出现在书库里",
+        "在网页里阅读这本书",
+        "编辑书的元数据并按作者筛选"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "freshrss",
+      "name": "FreshRSS",
+      "upstream": "https://github.com/FreshRSS/FreshRSS",
+      "tier": "B",
+      "features": [
+        "安装向导创建管理员（SQLite）",
+        "订阅测试源并抓到文章",
+        "标记已读、收藏，按分类筛选",
+        "导出 OPML"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "zettlr",
+      "name": "Zettlr",
+      "upstream": "https://github.com/Zettlr/Zettlr",
+      "tier": "B",
+      "features": [
+        "打开工作区目录并新建文件",
+        "编辑 Markdown，目录大纲随之更新",
+        "全文搜索工作区",
+        "导出为 HTML 和 DOCX"
+      ],
+      "warmup": false
+    },
+    {
       "id": "kutt",
       "name": "Kutt",
       "upstream": "https://github.com/thedevs-network/kutt",
@@ -1009,6 +1374,19 @@
         "后台新建分类和带图片的商品",
         "前台浏览商品、加入购物车、货到付款结账",
         "后台看到这张订单并改状态"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "miniflux",
+      "name": "Miniflux",
+      "upstream": "https://github.com/miniflux/v2",
+      "tier": "B",
+      "features": [
+        "管理员登录",
+        "订阅测试源并抓到文章",
+        "标记已读、收藏",
+        "建分类并把订阅放进去"
       ],
       "warmup": false
     },
@@ -1183,6 +1561,45 @@
       "warmup": false
     },
     {
+      "id": "tesseract",
+      "name": "Tesseract",
+      "upstream": "https://github.com/tesseract-ocr/tesseract",
+      "tier": "C",
+      "features": [
+        "上传一张英文图片，识别出文字",
+        "切换到中文识别",
+        "复制识别结果",
+        "导出可搜索的 PDF"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "ripgrep",
+      "name": "ripgrep",
+      "upstream": "https://github.com/BurntSushi/ripgrep",
+      "tier": "C",
+      "features": [
+        "选一个目录，按关键字搜索并列出文件和行",
+        "用正则搜索，匹配处高亮",
+        "按文件类型过滤、区分大小写",
+        "点结果打开文件并定位到那一行"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "pandoc",
+      "name": "Pandoc",
+      "upstream": "https://github.com/jgm/pandoc",
+      "tier": "C",
+      "features": [
+        "上传 Markdown 转成 DOCX 并下载",
+        "把 DOCX 转回 Markdown 并显示",
+        "转成带目录的 HTML 并预览",
+        "把几个 Markdown 合成一本 EPUB"
+      ],
+      "warmup": false
+    },
+    {
       "id": "umami",
       "name": "Umami",
       "upstream": "https://github.com/umami-software/umami",
@@ -1192,6 +1609,32 @@
         "添加网站并拿到跟踪脚本",
         "打开嵌了脚本的测试页，实时面板出现这次访问",
         "按时间、页面、来源筛选报表"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "jq",
+      "name": "jq",
+      "upstream": "https://github.com/jqlang/jq",
+      "tier": "C",
+      "features": [
+        "粘贴或打开一份 JSON",
+        "输入过滤表达式，结果实时显示",
+        "表达式写错时显示错误信息",
+        "保存常用表达式，重开后还在"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "age",
+      "name": "age",
+      "upstream": "https://github.com/FiloSottile/age",
+      "tier": "C",
+      "features": [
+        "生成一对密钥并保存",
+        "用公钥加密文件，用私钥解密后内容一致",
+        "用口令加密和解密",
+        "口令错误时提示失败"
       ],
       "warmup": false
     },
@@ -1210,6 +1653,19 @@
       "warmup": false
     },
     {
+      "id": "gotify",
+      "name": "Gotify",
+      "upstream": "https://github.com/gotify/server",
+      "tier": "C",
+      "features": [
+        "管理员登录",
+        "新建应用拿到令牌",
+        "用令牌调用接口发消息，页面实时出现",
+        "删除消息、删除应用"
+      ],
+      "warmup": false
+    },
+    {
       "id": "termix",
       "name": "Termix",
       "upstream": "https://github.com/Termix-SSH/Termix",
@@ -1219,6 +1675,19 @@
         "添加一台主机（本机 sshd）",
         "打开终端执行命令",
         "在文件管理里上传、下载一个文件"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "mealie",
+      "name": "Mealie",
+      "upstream": "https://github.com/mealie-recipes/mealie",
+      "tier": "C",
+      "features": [
+        "用默认管理员登录",
+        "手动新建菜谱（食材、步骤、图片）",
+        "把菜谱排进本周膳食计划",
+        "由计划生成购物清单并勾选"
       ],
       "warmup": false
     },
@@ -1278,6 +1747,19 @@
       "warmup": false
     },
     {
+      "id": "gdu",
+      "name": "gdu",
+      "upstream": "https://github.com/dundee/gdu",
+      "tier": "C",
+      "features": [
+        "选一个目录扫描，按大小列出子目录和文件",
+        "逐层点进子目录",
+        "用图表显示占用比例",
+        "删除一个文件后占用更新"
+      ],
+      "warmup": false
+    },
+    {
       "id": "send",
       "name": "Send",
       "upstream": "https://github.com/timvisee/send",
@@ -1300,6 +1782,32 @@
         "新建一个 Shell 插件任务，设为每分钟运行",
         "立即运行任务，实时看到日志",
         "在历史里看到运行记录；暂停后不再自动运行"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "qpdf",
+      "name": "qpdf",
+      "upstream": "https://github.com/qpdf/qpdf",
+      "tier": "C",
+      "features": [
+        "合并两个 PDF 并下载",
+        "按页码范围拆分",
+        "旋转指定页",
+        "加密码保护后再解除"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "exiftool",
+      "name": "ExifTool",
+      "upstream": "https://github.com/exiftool/exiftool",
+      "tier": "C",
+      "features": [
+        "打开一张照片，按分组列出全部元数据",
+        "修改拍摄时间并保存",
+        "删除 GPS 信息",
+        "批量处理一个目录里的照片"
       ],
       "warmup": false
     },
@@ -1512,6 +2020,19 @@
       "warmup": false
     },
     {
+      "id": "glance",
+      "name": "Glance",
+      "upstream": "https://github.com/glanceapp/glance",
+      "tier": "C",
+      "features": [
+        "打开显示默认面板",
+        "在应用里改配置加一个 RSS 部件，保存后面板出现它",
+        "加一组书签部件",
+        "多个页面之间切换"
+      ],
+      "warmup": false
+    },
+    {
       "id": "pairdrop",
       "name": "PairDrop",
       "upstream": "https://github.com/schlagmichdoch/PairDrop",
@@ -1521,6 +2042,19 @@
         "窗口 A 发一个文件，窗口 B 收到且内容一致",
         "发一段文字消息，对方收到",
         "改设备显示名，对方列表里随之变化"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "linkding",
+      "name": "linkding",
+      "upstream": "https://github.com/sissbruecker/linkding",
+      "tier": "C",
+      "features": [
+        "创建管理员并登录",
+        "添加带标签的书签",
+        "按标签和关键字搜索",
+        "归档一个书签后它从列表移到归档"
       ],
       "warmup": false
     },
@@ -1535,6 +2069,19 @@
         "给笔记附一张图片",
         "按标签和关键字筛选",
         "归档一条笔记，删除另一条后能从回收站恢复"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "fluentreader",
+      "name": "Fluent Reader",
+      "upstream": "https://github.com/yang991178/fluent-reader",
+      "tier": "C",
+      "features": [
+        "订阅测试源并显示文章",
+        "分组管理订阅",
+        "标记已读、收藏",
+        "搜索文章"
       ],
       "warmup": false
     },

@@ -36,8 +36,11 @@
 | `hoppscotch` | [Hoppscotch](https://github.com/hoppscotch/hoppscotch) | A | 用应用说明里的本地登录方式登录；另开一个窗口也是已登录状态<br>在一个窗口新建集合并保存一个请求，另一个窗口不用刷新就出现这个集合<br>新建团队工作区并在里面建集合；切回个人工作区看不到它，切回团队又能看到<br>给集合建 Mock 服务器并给某个请求存一个示例响应；向 Mock 地址发请求，返回这个示例，Mock 日志里有这次调用<br>发过的请求出现在历史里；退出登录再登录，历史和环境变量都还在 |
 | `strapi` | [Strapi](https://github.com/strapi/strapi) | A | 首次创建管理员进入后台<br>用内容类型构建器新建一个集合类型（含文本、富文本、媒体字段），保存后应用自动重启，内容管理器里出现这个类型<br>新建、编辑、发布条目，上传图片到媒体库<br>在应用内的 API 文档页（官方 documentation 插件）请求 GET /api/<集合>，返回已发布的条目，草稿不出现<br>把已发布条目改了只存草稿，接口仍返回旧版本；再次发布后返回新版本 |
 | `twenty` | [Twenty](https://github.com/twentyhq/twenty) | A | 创建工作区和账号<br>新建公司、联系人、商机并关联<br>看板上拖动商机改阶段<br>加一个自定义字段并填值<br>导入一份 CSV |
+| `jellyfin` | [Jellyfin](https://github.com/jellyfin/jellyfin) | A | 首次向导创建管理员和媒体库<br>扫描出一部电影并显示信息<br>直接播放这部电影并拖动进度<br>新建用户并限制它能看的媒体库 |
+| `paperless` | [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx) | A | 创建管理员并登录<br>上传一份扫描 PDF，OCR 完成后能搜到其中的文字<br>给文档加标签、通讯方、类型<br>建匹配规则，新导入的文档自动打标签 |
 | `librechat` | [LibreChat](https://github.com/LibreChat-AI/LibreChat) | A | 注册登录<br>选模型发消息，回复流式出现<br>搜索找到之前的会话<br>新建一个预设并用它对话 |
 | `rocketchat` | [Rocket.Chat](https://github.com/RocketChat/Rocket.Chat) | A | 首次建管理员<br>建频道，两个窗口实时聊天<br>私信、讨论串、表情回应<br>上传一个文件并下载 |
+| `jan` | [Jan](https://github.com/janhq/jan) | A | 看到随包的模型并加载<br>发消息，回复流式出现<br>新建、重命名、删除会话<br>调整温度等参数后生效 |
 | `wekan` | [WeKan](https://github.com/wekan/wekan) | A | 注册本地账号并登录（不配邮件也能注册）<br>新建看板，加列表和卡片，把卡片拖到另一个列表，重开应用后位置不变<br>两个窗口打开同一看板：一个窗口新建或移动卡片，另一个窗口不刷新就跟着变<br>卡片上加标签、截止日期、清单和评论，上传一张图片附件后卡片上能看到<br>按标签筛选卡片，只显示带这个标签的卡片 |
 | `etherpad` | [Etherpad](https://github.com/ether/etherpad) | A | 新建 pad，输入文字并设置加粗、列表等格式<br>两个窗口打开同一个 pad，一边输入另一边实时出现<br>时间滑块回放历史版本<br>导出为 HTML 和纯文本<br>聊天框发的消息另一个窗口收到 |
 | `trek` | [TREK](https://github.com/liketrek/TREK) | A | 注册登录<br>新建行程并按天添加地点<br>记录预算和一条预订<br>两个窗口同时编辑行程，改动实时出现 |
@@ -51,8 +54,11 @@
 | `saltcorn` | [Saltcorn](https://github.com/saltcorn/saltcorn) | A | 首次启动创建管理员<br>新建表和几个字段<br>建列表视图和编辑表单视图<br>建页面把两个视图放在一起，能录入和查看数据 |
 | `growi` | [GROWI](https://github.com/growilabs/growi) | A | 安装时建管理员<br>建父页面和子页面<br>两个窗口协同编辑同一页面<br>上传附件并评论 |
 | `crowi` | [Crowi](https://github.com/crowi/crowi) | A | 首次建管理员<br>建页面和子页面<br>两个窗口协同编辑<br>查看历史版本 |
+| `motrix` | [Motrix](https://github.com/agalwood/Motrix) | B | 添加一个下载链接，进度和速度实时显示<br>暂停、继续、删除任务<br>完成后在已完成列表里打开文件<br>改下载目录和同时下载数 |
 | `ghost` | [Ghost](https://github.com/TryGhost/Ghost) | B | 首次进入创建站点和管理员<br>编辑器里写文章、插入图片、发布，在应用里打开站点首页能看到文章和图片<br>新建页面和标签，文章按标签归类<br>改站点标题和强调色，站点首页随之生效<br>后台新增会员并在列表里看到（不含发邮件） |
 | `calcom` | [Cal.diy](https://github.com/calcom/cal.diy) | B | 注册并设置可预约时间<br>新建一个活动类型<br>在另一个窗口打开预约页并预约<br>预约出现在列表里，能改期和取消 |
+| `siyuan` | [SiYuan](https://github.com/siyuan-note/siyuan) | B | 新建笔记本和文档<br>用块编辑标题、列表、代码块<br>用 (( 引用另一篇文档的块，反链里出现<br>全文搜索找到内容 |
+| `spacedrive` | [Spacedrive](https://github.com/spacedriveapp/spacedrive) | B | 新建库并添加一个位置（目录）<br>索引完成后浏览文件和缩略图<br>给文件加标签并按标签查看<br>搜索找到文件 |
 | `trilium` | [Trilium Notes](https://github.com/TriliumNext/Trilium) | B | 首次打开选「新建文档」并设置密码；关掉应用再打开，要用这个密码登录<br>新建文本笔记和子笔记，拖动调整层级<br>富文本编辑，插入图片和代码块<br>全文搜索能搜到笔记正文里的词（不只是标题）<br>查看笔记修订历史并恢复旧版本 |
 | `docmost` | [Docmost](https://github.com/docmost/docmost) | B | 首次创建工作区和管理员<br>新建空间和页面，块编辑器里插入图片、表格<br>两个窗口编辑同一页面，实时协同<br>页面树拖动调整顺序；编辑后等 1 分钟以上（应用把 PAGE_HISTORY_INTERVAL 设为 1m），页面历史里看到旧版本并能恢复<br>搜索页面正文里的英文关键词能找到该页面 |
 | `formbricks` | [Formbricks](https://github.com/formbricks/formbricks) | B | 首次打开按引导注册管理员（不需要邮件验证）并创建组织和工作区<br>新建链接问卷，加单选、评分、开放文本三道题并发布<br>在应用里打开问卷链接（另一个窗口），填写并提交两份答卷<br>问卷汇总页显示答卷数和每道题的统计，答卷列表能看到每份答卷的内容<br>按某道题的答案筛选答卷，再把答卷导出为 CSV |
@@ -64,7 +70,14 @@
 | `gladys` | [Gladys](https://github.com/GladysAssistant/Gladys) | B | 首次启动创建账号<br>新建房间和一个虚拟设备<br>建场景：定时把设备打开<br>仪表盘实时显示设备状态 |
 | `usertour` | [Usertour](https://github.com/usertour/usertour) | B | 注册登录<br>新建一个三步引导流程<br>测试页满足条件时弹出引导<br>看到这次引导的完成情况 |
 | `coraltalk` | [Coral Talk](https://github.com/coralproject/talk) | B | 安装时建站点和管理员<br>测试文章页发评论和回复<br>另一个窗口里新评论实时出现<br>在审核队列里拒绝一条评论 |
+| `ytdlp` | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | B | 贴一个网址，列出标题和可选格式<br>选格式下载，进度实时显示<br>只下载音频存成 MP3<br>下载历史里能打开已下载的文件 |
 | `uptime-kuma` | [Uptime Kuma](https://github.com/louislam/uptime-kuma) | B | 首次进入选择 SQLite 数据库，创建管理员账号<br>添加 HTTP(s) 监控，状态和响应时间图表实时刷新<br>添加「关键字」监控和 DNS 监控（用公共解析器如 1.1.1.1 查 A 记录）各一个，结果正确；不验 Ping 监控<br>暂停、恢复、删除监控<br>新建状态页，选几个监控项发布并能打开 |
+| `vaultwarden` | [Vaultwarden](https://github.com/dani-garcia/vaultwarden) | B | 注册账号并设主密码<br>新建登录条目和安全笔记<br>锁定后解锁，条目还在<br>建组织并共享一个条目 |
+| `gitea` | [Gitea](https://github.com/go-gitea/gitea) | B | 安装页完成初始化并创建管理员<br>新建仓库并在网页上新建、编辑一个文件<br>新建议题并评论<br>建分支、改文件、发合并请求并合并 |
+| `joplin` | [Joplin](https://github.com/laurent22/joplin) | B | 新建笔记本和 Markdown 笔记<br>加标签并按标签筛选<br>插入一张图片附件<br>全文搜索找到笔记 |
+| `photoprism` | [PhotoPrism](https://github.com/photoprism/photoprism) | B | 管理员登录<br>上传照片并完成索引，显示缩略图和 EXIF<br>建相册并加入照片<br>按日期和关键字搜索 |
+| `insomnia` | [Insomnia](https://github.com/Kong/insomnia) | B | 新建集合和请求，对应用自带测试接口发 GET、POST<br>用环境变量替换地址<br>查看响应体、头和耗时<br>重开后集合和历史都在 |
+| `yaak` | [Yaak](https://github.com/mountain-loop/yaak) | B | 新建工作区和请求，对测试接口发请求<br>用环境变量<br>发一个 WebSocket 请求并收到消息<br>重开后工作区都在 |
 | `maxun` | [Maxun](https://github.com/getmaxun/maxun) | B | 注册登录<br>对测试页录制一个抓取列表的机器人<br>运行后得到表格数据并导出 CSV<br>设成定时运行 |
 | `documenso` | [Documenso](https://github.com/documenso/documenso) | B | 首次打开用本机账号登录（不依赖邮件），上传一个 PDF 新建文档<br>把自己加为签署人，放签名、姓名、日期字段，发送时选不发邮件；在文档列表点签署，手写签名后完成<br>再建一份有两个签署人的文档：在另一个窗口打开第二个签署人的签署链接并签完，文档状态变为已完成<br>下载已完成的 PDF：签名、姓名、日期在对应位置，末尾附签署证书页，用 PDF 阅读器能看到文档带数字签名<br>文档的审计日志列出创建、发送、打开、签署、完成各步 |
 | `nodebb` | [NodeBB](https://github.com/NodeBB/NodeBB) | B | 安装时创建管理员<br>建版块，发主题和回复<br>两个窗口里新回复实时出现<br>给另一个用户发私信并收到通知 |
@@ -72,6 +85,7 @@
 | `habitica` | [Habitica](https://github.com/HabitRPG/habitica) | B | 用用户名、邮箱和密码注册本地账号（不发邮件），退出后能重新登录<br>新建习惯、每日任务、待办；勾选待办后顶栏的经验和金币增加，关掉应用再打开数值不丢<br>新建一个 10 金币的自定义奖励并兑换，金币减少 10；金币不够时兑换失败<br>给待办加清单子项和标签，按标签筛选只显示带这个标签的任务<br>新建队伍并在队伍聊天里发一条消息；在另一个窗口打开队伍页面能看到这条消息 |
 | `automatisch` | [Automatisch](https://github.com/automatisch/automatisch) | B | 首次创建管理员<br>建流程：网络钩子触发后格式化数据<br>调用钩子后执行记录里出现这次运行<br>建一个定时触发的流程并按时运行 |
 | `rybbit` | [Rybbit](https://github.com/rybbit-io/rybbit) | B | 注册登录<br>添加网站并拿到跟踪脚本<br>打开测试页，实时面板出现访问<br>按页面、来源等维度筛选 |
+| `kavita` | [Kavita](https://github.com/Kareadita/Kavita) | B | 首次创建管理员<br>添加书库并扫描出一本 EPUB 和一本 CBZ<br>阅读 EPUB，关掉再开回到上次的位置<br>建书单并加入书 |
 | `sparkyfitness` | [SparkyFitness](https://github.com/CodeWithCJ/SparkyFitness) | B | 注册登录<br>记录一天的三餐和热量<br>记录运动和体重<br>按周查看报表 |
 | `xyops` | [xyOps](https://github.com/pixlcore/xyops) | B | 管理员登录<br>新建任务并按计划执行<br>建一个串起两个任务的工作流并运行<br>实时日志和历史记录 |
 | `homarr` | [Homarr](https://github.com/homarr-labs/homarr) | B | 首次引导创建管理员<br>新建看板，加入应用、书签、时钟等组件并调整布局<br>添加一个指向 https://github.com 的应用磁贴，1 分钟内显示在线；指向一个不存在的地址显示离线<br>多个看板之间切换，设为首页<br>新建用户并加入一个组，给该组授予某看板的权限，用新用户登录后只能看到这个看板 |
@@ -83,14 +97,29 @@
 | `trudesk` | [Trudesk](https://github.com/polonel/trudesk) | B | 安装时建管理员<br>客户账号提交工单<br>客服分配、回复、改状态<br>另一个窗口里工单实时更新 |
 | `swetrix` | [Swetrix](https://github.com/Swetrix/swetrix) | B | 注册登录<br>添加项目，测试页上报访问<br>实时面板看到访问<br>测试页抛一个错误，报错页记录到 |
 | `spacedeck` | [Spacedeck](https://github.com/spacedeck/spacedeck-open) | B | 用邀请码（默认 top-sekrit）注册登录，新建空间<br>在空间里加文字、便签、形状，上传图片，并能移动、缩放<br>两个窗口打开同一空间，改动实时同步<br>新建文件夹整理空间 |
+| `hugo` | [Hugo](https://github.com/gohugoio/hugo) | B | 新建站点并选主题<br>新建文章并编辑 Markdown<br>预览里随保存自动刷新<br>构建出静态文件并能打开 |
+| `tabby` | [Tabby](https://github.com/Eugeny/tabby) | B | 打开本地终端执行命令<br>开多个标签页并分屏<br>保存一个 SSH 配置并连上本机<br>换主题后保持 |
+| `ffmpeg` | [FFmpeg](https://github.com/FFmpeg/FFmpeg) | B | 选一个视频文件，显示时长、分辨率、编码<br>转成另一种格式，进度实时显示，完成后能播放<br>按起止时间剪出一段<br>抽出音轨存成 MP3 |
+| `memos` | [Memos](https://github.com/usememos/memos) | B | 首次注册成为管理员<br>写一条带 #标签 的备忘<br>给备忘附一张图片<br>按标签筛选、按关键字搜索 |
+| `rclone` | [rclone](https://github.com/rclone/rclone) | B | 新建一个本地目录类型的远端<br>浏览远端的文件和目录<br>把一个目录同步到另一个远端，进度实时显示<br>查看传输历史和出错信息 |
+| `whispercpp` | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | B | 上传一段英文录音并转写，进度实时显示<br>结果带时间戳，可复制<br>导出 SRT 字幕<br>选择语言转写中文录音 |
+| `bruno` | [Bruno](https://github.com/usebruno/bruno) | B | 新建集合和请求，对测试接口发请求<br>用环境变量<br>写一个断言测试并看到通过<br>集合以 .bru 文件存在磁盘上，重开还在 |
 | `reactiveresume` | [Reactive Resume](https://github.com/reactive-resume/reactive-resume) | B | 注册登录<br>新建简历并填写各个分区<br>切换模板，预览随之改变<br>导出 PDF<br>公开简历并在应用里打开公开链接 |
+| `logseq` | [Logseq](https://github.com/logseq/logseq) | B | 新建图谱和页面<br>用大纲编辑块并缩进<br>用 [[页面]] 链接，反链里出现<br>日记页自动生成今天的日期<br>重开后内容都在 |
+| `restic` | [restic](https://github.com/restic/restic) | B | 在本地目录初始化一个备份仓库<br>备份一个目录，进度实时显示<br>列出快照并浏览其中的文件<br>把一个文件恢复到另一个目录 |
 | `karakeep` | [Karakeep](https://github.com/karakeep-app/karakeep) | B | 注册登录<br>保存网页链接后，后台抓取完成就显示网页标题、描述和封面图（不要求网页截图）<br>保存文字笔记和图片<br>加标签，放进列表<br>搜索结果能匹配书签标题和正文 |
 | `actual-budget` | [Actual Budget](https://github.com/actualbudget/actual) | B | 首次打开设置服务器密码并登录（服务器就是应用自带的后端，不用填地址），退出后要输密码才能再进；不能选「Don't use a server」<br>新建预算、添加账户、录入交易，按分类分配预算，余额结转到下个月<br>导入 CSV 或 OFX 交易文件<br>报表（净资产、现金流）正常显示<br>文件列表里这个预算显示为已同步；关闭文件并删除本机副本，再从文件列表下载打开，账户和交易都还在 |
 | `wikijs` | [Wiki.js](https://github.com/requarks/wiki) | B | 首次安装创建管理员<br>用 Markdown 编辑器新建页面并发布<br>页面树导航到新页面<br>搜索找到页面<br>查看历史并恢复旧版本 |
+| `navidrome` | [Navidrome](https://github.com/navidrome/navidrome) | B | 首次创建管理员<br>扫描音乐文件夹后按专辑、艺术家浏览<br>播放一首歌并切歌<br>建播放列表并加入歌曲 |
+| `beekeeper` | [Beekeeper Studio](https://github.com/beekeeper-studio/beekeeper-studio) | B | 连上示例 SQLite 库并浏览表<br>写 SQL 查询并看到结果<br>在表格里改一个值并保存<br>保存连接和查询，重开还在 |
 | `node-red` | [Node-RED](https://github.com/node-red/node-red) | B | 编辑器里拖入 inject 和 debug 节点连线、部署，点 inject 在调试面板看到输出<br>加 function 节点改写消息（代码编辑器能正常输入），输出正确<br>用 http request 节点请求外网接口，调试面板显示返回内容<br>导出流程为 JSON 再导入，流程一致<br>重开应用后已部署的流程还在 |
 | `linkwarden` | [Linkwarden](https://github.com/linkwarden/linkwarden) | B | 注册账号（用户名 + 密码）并登录<br>新建集合和子集合，添加书签并填写名称、描述、标签；按标签筛选、按关键字搜索都能找到它<br>上传一张本地图片和一个 PDF 作为书签：图片在列表里有预览图，两者点开都能在应用里查看<br>导入浏览器导出的书签 HTML 文件，书签按原来的文件夹出现在集合里<br>把集合共享给另一个注册用户并只给查看权限，换那个账号登录后能看到集合但不能编辑；把集合设为公开，退出登录后在应用里打开公开链接能只读浏览 |
+| `calibreweb` | [Calibre-Web](https://github.com/janeczku/calibre-web) | B | 用默认管理员登录并指定书库<br>上传一本 EPUB，出现在书库里<br>在网页里阅读这本书<br>编辑书的元数据并按作者筛选 |
+| `freshrss` | [FreshRSS](https://github.com/FreshRSS/FreshRSS) | B | 安装向导创建管理员（SQLite）<br>订阅测试源并抓到文章<br>标记已读、收藏，按分类筛选<br>导出 OPML |
+| `zettlr` | [Zettlr](https://github.com/Zettlr/Zettlr) | B | 打开工作区目录并新建文件<br>编辑 Markdown，目录大纲随之更新<br>全文搜索工作区<br>导出为 HTML 和 DOCX |
 | `kutt` | [Kutt](https://github.com/thedevs-network/kutt) | B | 首次打开创建管理员并登录<br>输入长链接生成短链接，在应用里打开这个短链接会跳到原地址<br>自定义短链后缀；给短链设密码，打开时先要求输入密码<br>在列表里查看、编辑、删除自己的短链接<br>打开过的短链在统计页显示访问次数 |
 | `evershop` | [EverShop](https://github.com/evershopcommerce/evershop) | B | 安装时创建管理员<br>后台新建分类和带图片的商品<br>前台浏览商品、加入购物车、货到付款结账<br>后台看到这张订单并改状态 |
+| `miniflux` | [Miniflux](https://github.com/miniflux/v2) | B | 管理员登录<br>订阅测试源并抓到文章<br>标记已读、收藏<br>建分类并把订阅放进去 |
 | `kaneo` | [Kaneo](https://github.com/usekaneo/kaneo) | B | 注册登录并建工作区<br>新建项目和任务<br>看板上拖动任务改状态<br>两个窗口打开同一看板，改动实时同步 |
 | `heyform` | [HeyForm](https://github.com/heyform/heyform) | B | 注册登录<br>新建一个三题的表单<br>在另一个窗口作答<br>结果页看到答卷并导出 |
 | `tiddlywiki` | [TiddlyWiki](https://github.com/TiddlyWiki/TiddlyWiki5) | B | 打开应用即是服务器版维基（侧栏有同步状态图标，不是单文件版的「保存」按钮）<br>新建、编辑、删除条目（含标签）后同步状态显示已保存；应用数据目录 tiddlers/ 下对应的 .tid 文件随之新建、更新、删除<br>两个窗口：窗口 A 新建条目，窗口 B 从服务器获取更新后出现该条目<br>拖入一张图片，作为单独文件保存，关闭所有窗口重开后仍正常显示<br>按标签查看，搜索能找到条目内容 |
@@ -104,15 +133,25 @@
 | `haven` | [Haven](https://github.com/ancsemi/Haven) | B | 两个账号注册<br>建服务器和频道<br>两个窗口实时聊天、发图片<br>私信对方 |
 | `homegallery` | [HomeGallery](https://github.com/xemle/home-gallery) | B | 指定照片文件夹并完成索引<br>按年份浏览时间线<br>视频有预览<br>加标签后按标签搜索 |
 | `fluidcalendar` | [FluidCalendar](https://github.com/dotnetfactory/fluid-calendar) | B | 注册登录<br>新建日历事件<br>新建任务并自动排进空档<br>拖动事件改时间 |
+| `tesseract` | [Tesseract](https://github.com/tesseract-ocr/tesseract) | C | 上传一张英文图片，识别出文字<br>切换到中文识别<br>复制识别结果<br>导出可搜索的 PDF |
+| `ripgrep` | [ripgrep](https://github.com/BurntSushi/ripgrep) | C | 选一个目录，按关键字搜索并列出文件和行<br>用正则搜索，匹配处高亮<br>按文件类型过滤、区分大小写<br>点结果打开文件并定位到那一行 |
+| `pandoc` | [Pandoc](https://github.com/jgm/pandoc) | C | 上传 Markdown 转成 DOCX 并下载<br>把 DOCX 转回 Markdown 并显示<br>转成带目录的 HTML 并预览<br>把几个 Markdown 合成一本 EPUB |
 | `umami` | [Umami](https://github.com/umami-software/umami) | C | 用默认管理员登录<br>添加网站并拿到跟踪脚本<br>打开嵌了脚本的测试页，实时面板出现这次访问<br>按时间、页面、来源筛选报表 |
+| `jq` | [jq](https://github.com/jqlang/jq) | C | 粘贴或打开一份 JSON<br>输入过滤表达式，结果实时显示<br>表达式写错时显示错误信息<br>保存常用表达式，重开后还在 |
+| `age` | [age](https://github.com/FiloSottile/age) | C | 生成一对密钥并保存<br>用公钥加密文件，用私钥解密后内容一致<br>用口令加密和解密<br>口令错误时提示失败 |
 | `convertx` | [ConvertX](https://github.com/C4illin/ConvertX) | C | 注册登录<br>PNG 转 WebP（vips 或 ffmpeg）并下载结果<br>Markdown 转 DOCX（pandoc）<br>MP4 转 MP3（ffmpeg）<br>历史记录里看到转换过的文件并能重新下载 |
+| `gotify` | [Gotify](https://github.com/gotify/server) | C | 管理员登录<br>新建应用拿到令牌<br>用令牌调用接口发消息，页面实时出现<br>删除消息、删除应用 |
 | `termix` | [Termix](https://github.com/Termix-SSH/Termix) | C | 创建管理员并登录<br>添加一台主机（本机 sshd）<br>打开终端执行命令<br>在文件管理里上传、下载一个文件 |
+| `mealie` | [Mealie](https://github.com/mealie-recipes/mealie) | C | 用默认管理员登录<br>手动新建菜谱（食材、步骤、图片）<br>把菜谱排进本周膳食计划<br>由计划生成购物清单并勾选 |
 | `ghostfolio` | [Ghostfolio](https://github.com/ghostfolio/ghostfolio) | C | 点 Get started 生成安全令牌，退出后用令牌重新登录；第一个用户自动成为管理员<br>新建账户，添加买入、卖出交易（股票、ETF）<br>总览显示持仓、市值和收益<br>导出 JSON 后删除一条交易，再导入恢复<br>分析页图表正常显示 |
 | `browserquest` | [BrowserQuest](https://github.com/mozilla/BrowserQuest) | C | 输入名字进入地图，点击移动角色<br>打怪或开宝箱拿到装备，装备后外观变化<br>两个窗口用不同名字进入同一世界，能看见对方走动<br>聊天消息两边都收到<br>角色死亡后能复活继续 |
 | `flame` | [Flame](https://github.com/pawelmalak/flame) | C | 新增、编辑、删除应用<br>新建书签分类并添加书签<br>搜索栏输入关键字过滤应用和书签<br>关掉应用再打开，数据和主题设置都还在 |
 | `thelounge` | [The Lounge](https://github.com/thelounge/thelounge) | C | 添加 IRC 网络（如 Libera.Chat）并连接成功<br>加入频道，收发消息<br>关掉所有窗口再打开，之前加入的网络和频道自动重连，刚才的聊天记录还在<br>在应用里再添加一个连到同一网络的连接（换一个昵称），两个昵称互发私聊能收到<br>改设置（如主题）后保存生效 |
+| `gdu` | [gdu](https://github.com/dundee/gdu) | C | 选一个目录扫描，按大小列出子目录和文件<br>逐层点进子目录<br>用图表显示占用比例<br>删除一个文件后占用更新 |
 | `send` | [Send](https://github.com/timvisee/send) | C | 选文件上传，得到分享链接<br>应用内提供打开分享链接的入口，在另一个窗口打开链接下载，文件内容和原文件一致<br>设下载次数为 1，下载一次后链接失效；过期时间设 5 分钟，到期后失效<br>给分享加密码，不输密码打不开 |
 | `cronicle` | [Cronicle](https://github.com/jhuckaby/Cronicle) | C | 用默认管理员登录<br>新建一个 Shell 插件任务，设为每分钟运行<br>立即运行任务，实时看到日志<br>在历史里看到运行记录；暂停后不再自动运行 |
+| `qpdf` | [qpdf](https://github.com/qpdf/qpdf) | C | 合并两个 PDF 并下载<br>按页码范围拆分<br>旋转指定页<br>加密码保护后再解除 |
+| `exiftool` | [ExifTool](https://github.com/exiftool/exiftool) | C | 打开一张照片，按分组列出全部元数据<br>修改拍摄时间并保存<br>删除 GPS 信息<br>批量处理一个目录里的照片 |
 | `logio` | [log.io](https://github.com/NarrativeScience-old/log.io) | C | 往被监视的日志文件追加一行，页面实时出现<br>按流和来源筛选<br>开两个面板并排看不同的流 |
 | `zipline` | [Zipline](https://github.com/diced/zipline) | C | 首次创建管理员并登录后台<br>网页上传文件和图片，得到访问链接并能打开<br>创建短链接，在应用内打开短链接能跳到原地址<br>文件列表里搜索、删除文件，查看统计<br>新建文件夹整理文件 |
 | `ethercalc` | [EtherCalc](https://github.com/audreyt/ethercalc) | C | 新建表格，输入数字和公式并得到正确结果<br>两个窗口打开同一张表，一边的修改另一边实时看到<br>关掉应用再打开，表格内容还在<br>导出 CSV |
@@ -129,8 +168,11 @@
 | `transferzip` | [transfer.zip](https://github.com/robinkarlberg/transfer.zip-web) | C | 注册登录<br>上传文件得到下载链接<br>在应用里打开链接下载<br>设下载次数为 1，下载一次后链接失效 |
 | `timeoff` | [TimeOff.Management](https://github.com/timeoff-management/timeoff-management-application) | C | 注册公司并成为管理员<br>添加部门和员工<br>员工提交请假，经理批准后日历上显示<br>查看员工的剩余假期 |
 | `nextchat` | [NextChat](https://github.com/ChatGPTNextWeb/NextChat) | C | 在设置里填接口地址和密钥<br>发消息，回复逐字流式出现<br>新建、重命名、删除会话，重开后会话还在<br>导出一段对话 |
+| `glance` | [Glance](https://github.com/glanceapp/glance) | C | 打开显示默认面板<br>在应用里改配置加一个 RSS 部件，保存后面板出现它<br>加一组书签部件<br>多个页面之间切换 |
 | `pairdrop` | [PairDrop](https://github.com/schlagmichdoch/PairDrop) | C | 两个窗口互相出现在设备列表里<br>窗口 A 发一个文件，窗口 B 收到且内容一致<br>发一段文字消息，对方收到<br>改设备显示名，对方列表里随之变化 |
+| `linkding` | [linkding](https://github.com/sissbruecker/linkding) | C | 创建管理员并登录<br>添加带标签的书签<br>按标签和关键字搜索<br>归档一个书签后它从列表移到归档 |
 | `blinko` | [Blinko](https://github.com/blinkospace/blinko) | C | 注册登录<br>记一条带 #标签 的笔记<br>给笔记附一张图片<br>按标签和关键字筛选<br>归档一条笔记，删除另一条后能从回收站恢复 |
+| `fluentreader` | [Fluent Reader](https://github.com/yang991178/fluent-reader) | C | 订阅测试源并显示文章<br>分组管理订阅<br>标记已读、收藏<br>搜索文章 |
 | `idurar` | [IDURAR](https://github.com/idurar/idurar-erp-crm) | C | 管理员登录<br>新建客户和报价<br>把报价转成发票并登记收款<br>下载发票 PDF |
 | `xiaojusurvey` | [XIAOJUSURVEY](https://github.com/didi/xiaoju-survey) | C | 注册登录<br>新建问卷，加多种题型和跳转逻辑<br>发布后在另一个窗口作答<br>统计页看到答卷 |
 | `tileserver` | [TileServer GL](https://github.com/maptiler/tileserver-gl) | C | 加载随包的 MBTiles 样例<br>在页面里浏览矢量地图并缩放<br>请求一张栅格瓦片 PNG 并显示<br>切换到另一个样式 |
