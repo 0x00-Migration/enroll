@@ -63,6 +63,13 @@ class ProjectsTest(unittest.TestCase):
             "feature as number": listing(entry("notes", features=[1])),
             "time without offset": {**listing(), "contest": {"opens": "2026-12-01T00:00:00", "closes": "2026-12-07T23:59:59+08:00"}},
             "window closing first": {**listing(), "warmup": {"opens": "2026-11-29T00:00:00+08:00", "closes": "2026-11-27T00:00:00+08:00"}},
+            "max_repos not a list": {**listing(), "max_repos": {"from": "2026-12-02T20:00:00+08:00", "limit": 1}},
+            "max_repos limit 0": {**listing(), "max_repos": [{"from": "2026-12-02T20:00:00+08:00", "limit": 0}]},
+            "max_repos limit as text": {**listing(), "max_repos": [{"from": "2026-12-02T20:00:00+08:00", "limit": "1"}]},
+            "max_repos limit as bool": {**listing(), "max_repos": [{"from": "2026-12-02T20:00:00+08:00", "limit": True}]},
+            "max_repos without offset": {**listing(), "max_repos": [{"from": "2026-12-02T20:00:00", "limit": 1}]},
+            "max_repos out of order": {**listing(), "max_repos": [{"from": "2026-12-04T00:00:00+08:00", "limit": 2},
+                                                                    {"from": "2026-12-02T20:00:00+08:00", "limit": 1}]},
             "reserved without until": listing(entry("notes", reserved={"for": "alice"})),
             "reserved until without offset": listing(entry("notes", reserved={"for": "alice", "until": "2026-12-03T20:00:00"})),
             "reserved for a bad login": listing(entry("notes", reserved={"for": "@alice", "until": "2026-12-03T20:00:00+08:00"})),
@@ -89,6 +96,18 @@ class ProjectsTest(unittest.TestCase):
         self.assertEqual(project.reserved_against("bob", until - projects.timedelta(seconds=1)), "Alice")
         self.assertIsNone(project.reserved_against("bob", until))
         self.assertIsNone(projects.parse(listing(entry("notes"))).projects["notes"].reserved_against("bob", until))
+
+    def test_max_repos_schedule_gives_the_limit_in_force(self):
+        catalog = projects.parse({**listing(entry("notes")), "max_repos": [{"from": "2026-12-02T20:00:00+08:00", "limit": 1},
+                                                                          {"from": "2026-12-03T16:00:00Z", "limit": 2}]})
+        at = projects.moment
+        self.assertIsNone(catalog.max_repos_at(at("2026-12-02T19:59:59+08:00")))
+        self.assertEqual(catalog.max_repos_at(at("2026-12-02T20:00:00+08:00")), 1)
+        self.assertEqual(catalog.max_repos_at(at("2026-12-03T23:59:59+08:00")), 1)
+        self.assertEqual(catalog.max_repos_at(at("2026-12-04T00:00:00+08:00")), 2)
+        self.assertIsNone(projects.parse(listing(entry("notes"))).max_repos_at(at("2026-12-04T00:00:00+08:00")))
+        page = projects.render(catalog)
+        self.assertIn("每人同时最多领着: 2026-12-02 20:00 起 1 个, 2026-12-04 00:00 起 2 个 (北京时间).", page.split("## 正式赛项目")[1])
 
     def test_page_shows_who_a_project_is_reserved_for_and_until_when(self):
         page = projects.render(projects.parse(listing(entry("notes", reserved={"for": "alice", "until": "2026-12-03T12:00:00Z"}))))

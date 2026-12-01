@@ -266,7 +266,8 @@ def claim_issue(api, org, issue):
     now = opened_at(issue)
     project = None if listed is None else find_project(listed, app, now)
     contest = project is not None and not project.warmup
-    limit = projects.max_repos(os.environ.get("MAX_REPOS")) if contest else None
+    scheduled = listed.max_repos_at(now) if contest else None
+    limit = scheduled if scheduled is not None else projects.max_repos(os.environ.get("MAX_REPOS")) if contest else None
     url, access = enroll(api, org, issue["user"], app, os.environ.get("TEMPLATE") or TEMPLATE, os.environ.get("PREFIX") or PREFIX,
                          catalog=listed, now=now, max_repos=limit, issue=issue["number"])
     print(f"Enrolled {login}: {url} ({access})")

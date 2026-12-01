@@ -641,6 +641,23 @@ class IssueTest(unittest.TestCase):
                 reply = open_issue(FakeGitHub(), form(app), opened=opened, catalog=catalog, IDLE_DAYS="2").comments[7][0]
                 self.assertEqual("「放弃项目」" in reply and "领取后 2 天内一直没有 push" in reply, explained)
 
+    def test_the_scheduled_max_repos_follows_the_claim_time_and_beats_the_variable(self):
+        catalog = projects.parse({**listing(entry("excalidraw"), entry("obsidian"), entry("foo")),
+                                  "max_repos": [{"from": "2026-12-02T00:00:00+08:00", "limit": 1},
+                                                {"from": "2026-12-04T00:00:00+08:00", "limit": 2}]})
+        api = FakeGitHub()
+        open_issue(api, form("excalidraw"), catalog=catalog, MAX_REPOS="5")
+        refused = open_issue(api, form("obsidian"), catalog=catalog, MAX_REPOS="5",
+                             opened=datetime(2026, 12, 3, 23, 59, 59, tzinfo=BEIJING))
+        self.assertEqual(refused.issue["state_reason"], "not_planned")
+        self.assertIn("最多做 1 个", refused.comments[7][-1])
+        self.assertNotIn("org/app-obsidian-alice", api.repos)
+        taken = open_issue(api, form("obsidian"), catalog=catalog, opened=datetime(2026, 12, 4, tzinfo=BEIJING))
+        self.assertEqual(taken.issue["state_reason"], "completed")
+        self.assertIn("org/app-obsidian-alice", api.repos)
+        third = open_issue(api, form("foo"), catalog=catalog, opened=datetime(2026, 12, 4, 1, tzinfo=BEIJING))
+        self.assertEqual(third.issue["state_reason"], "not_planned")
+
     def test_max_repos_is_read_from_the_environment(self):
         api = FakeGitHub()
         open_issue(api, form("excalidraw"), catalog=CATALOG, MAX_REPOS="1")

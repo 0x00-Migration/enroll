@@ -65,6 +65,14 @@ class Catalog:
     warmup: Window
     contest: Window
     projects: dict
+    # The optional "max_repos" of projects.json: ((from, limit), ...) in time order. The limit in force at a claim's time
+    # wins over the MAX_REPOS variable, so a limit can change at a set moment (1 before the kick-off, 2 after) unattended.
+    limits: tuple = ()
+
+    def max_repos_at(self, when):
+        """The scheduled limit on contest projects held at once at `when`; None before the first entry or with none."""
+        held = [limit for start, limit in self.limits if start <= when]
+        return held[-1] if held else None
 
     def window(self, project):
         return self.warmup if project.warmup else self.contest
@@ -117,7 +125,22 @@ def parse(data):
             if long.startswith(short + "-"):
                 raise ValueError(f"projects.json: id {long!r} starts with id {short!r} and a hyphen, so one repository name "
                                  "could be a claim of either; rename one of them.")
-    return Catalog(parse_window(data, "warmup"), parse_window(data, "contest"), listed)
+    return Catalog(parse_window(data, "warmup"), parse_window(data, "contest"), listed, parse_limits(data.get("max_repos", [])))
+
+
+def parse_limits(raw):
+    """projects.json's optional "max_repos": [{"from": <time>, "limit": <whole number, 1 or more>}, ...], in time order."""
+    if not isinstance(raw, list):
+        raise ValueError("projects.json: max_repos must be a list of {\"from\": <time>, \"limit\": <number>}.")
+    limits = []
+    for entry in raw:
+        if not (isinstance(entry, dict) and set(entry) == {"from", "limit"} and isinstance(entry["from"], str)
+                and type(entry["limit"]) is int and entry["limit"] >= 1):
+            raise ValueError(f"projects.json: max_repos entry {entry!r} must be {{\"from\": <time>, \"limit\": <whole number, 1 or more>}}.")
+        limits.append((moment(entry["from"]), entry["limit"]))
+    if any(later <= earlier for (earlier, _), (later, _) in zip(limits, limits[1:])):
+        raise ValueError("projects.json: max_repos entries must be in time order, each later than the one before.")
+    return tuple(limits)
 
 
 def max_repos(text):
@@ -175,7 +198,11 @@ def render(catalog):
     for title, warmup, period in (("热身赛项目", True, catalog.warmup), ("正式赛项目", False, catalog.contest)):
         listed = [project for project in catalog.projects.values() if project.warmup == warmup]
         if listed:
-            lines += ["", f"## {title}", "", f"领取时间: {period}.", "", "| id | 项目 | 档位 | 核心功能 |", "|-|-|-|-|"]
+            lines += ["", f"## {title}", "", f"领取时间: {period}."]
+            if not warmup and catalog.limits:
+                steps = ", ".join(f"{start.astimezone(BEIJING).strftime('%Y-%m-%d %H:%M')} 起 {limit} 个" for start, limit in catalog.limits)
+                lines += ["", f"每人同时最多领着: {steps} (北京时间)."]
+            lines += ["", "| id | 项目 | 档位 | 核心功能 |", "|-|-|-|-|"]
             lines += [f"| `{project.id}` | [{cell(project.name)}]({project.upstream}){reserved_note(project)} | {cell(project.tier)} | "
                       f"{'<br>'.join(map(cell, project.features))} |" for project in listed]
     return "\n".join(lines) + "\n"
