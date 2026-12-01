@@ -9,6 +9,34 @@
   },
   "projects": [
     {
+      "id": "documenso",
+      "name": "Documenso",
+      "upstream": "https://github.com/documenso/documenso",
+      "tier": "A",
+      "features": [
+        "首次打开用本机账号登录（不依赖邮件），上传一个 PDF 新建文档",
+        "把自己加为签署人，放签名、姓名、日期字段，发送时选不发邮件；在文档列表点签署，手写签名后完成",
+        "再建一份有两个签署人的文档：在另一个窗口打开第二个签署人的签署链接并签完，文档状态变为已完成",
+        "下载已完成的 PDF：签名、姓名、日期在对应位置，末尾附签署证书页，用 PDF 阅读器能看到文档带数字签名",
+        "文档的审计日志列出创建、发送、打开、签署、完成各步"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "hoppscotch",
+      "name": "Hoppscotch",
+      "upstream": "https://github.com/hoppscotch/hoppscotch",
+      "tier": "A",
+      "features": [
+        "用应用说明里的本地登录方式登录；另开一个窗口也是已登录状态",
+        "在一个窗口新建集合并保存一个请求，另一个窗口不用刷新就出现这个集合",
+        "新建团队工作区并在里面建集合；切回个人工作区看不到它，切回团队又能看到",
+        "给集合建 Mock 服务器并给某个请求存一个示例响应；向 Mock 地址发请求，返回这个示例，Mock 日志里有这次调用",
+        "发过的请求出现在历史里；退出登录再登录，历史和环境变量都还在"
+      ],
+      "warmup": false
+    },
+    {
       "id": "karakeep",
       "name": "Karakeep",
       "upstream": "https://github.com/karakeep-app/karakeep",
@@ -51,6 +79,34 @@
       "warmup": false
     },
     {
+      "id": "linkwarden",
+      "name": "Linkwarden",
+      "upstream": "https://github.com/linkwarden/linkwarden",
+      "tier": "A",
+      "features": [
+        "注册账号（用户名 + 密码）并登录",
+        "新建集合和子集合，添加书签并填写名称、描述、标签；按标签筛选、按关键字搜索都能找到它",
+        "上传一张本地图片和一个 PDF 作为书签：图片在列表里有预览图，两者点开都能在应用里查看",
+        "导入浏览器导出的书签 HTML 文件，书签按原来的文件夹出现在集合里",
+        "把集合共享给另一个注册用户并只给查看权限，换那个账号登录后能看到集合但不能编辑；把集合设为公开，退出登录后在应用里打开公开链接能只读浏览"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "formbricks",
+      "name": "Formbricks",
+      "upstream": "https://github.com/formbricks/formbricks",
+      "tier": "A",
+      "features": [
+        "首次打开按引导注册管理员（不需要邮件验证）并创建组织和工作区",
+        "新建链接问卷，加单选、评分、开放文本三道题并发布",
+        "在应用里打开问卷链接（另一个窗口），填写并提交两份答卷",
+        "问卷汇总页显示答卷数和每道题的统计，答卷列表能看到每份答卷的内容",
+        "按某道题的答案筛选答卷，再把答卷导出为 CSV"
+      ],
+      "warmup": false
+    },
+    {
       "id": "homarr",
       "name": "Homarr",
       "upstream": "https://github.com/homarr-labs/homarr",
@@ -65,6 +121,34 @@
       "warmup": false
     },
     {
+      "id": "grist",
+      "name": "Grist",
+      "upstream": "https://github.com/gristlabs/grist-core",
+      "tier": "A",
+      "features": [
+        "新建文档，加一张表和几列，录入几行数据；关闭应用重开后数据还在",
+        "加一个公式列（如 $单价 * $数量），每行自动算出结果；改原始数据后公式列跟着变",
+        "两个窗口打开同一文档，一边改单元格，另一边实时更新",
+        "按某列排序并加筛选条件，保存视图；重开文档后排序和筛选仍在",
+        "导入一个 CSV 文件生成新表，列和数据正确；再把表导出为 XLSX 并下载"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "onlyoffice",
+      "name": "ONLYOFFICE Docs",
+      "upstream": "https://github.com/ONLYOFFICE/DocumentServer",
+      "tier": "A",
+      "features": [
+        "新建一个文档，输入文字、设标题和加粗、插入本机图片和一个 3×3 表格，保存后关掉应用再打开，内容和格式都在",
+        "新建一个表格，填几个数字并用 =SUM() 和 =AVERAGE() 算出正确结果，保存后重开公式和结果都在",
+        "新建一个演示文稿，加三页幻灯片（标题、文字、图片），保存后重开页数和内容不变，能从头放映",
+        "从本机导入一个 docx 和一个 xlsx，打开后内容正确可编辑；改动后分别下载为 docx/xlsx 和 PDF，到本机用别的软件打开内容一致",
+        "开两个窗口打开同一个文档，一个窗口输入的文字几秒内出现在另一个窗口，并显示另一位编辑者"
+      ],
+      "warmup": false
+    },
+    {
       "id": "rallly",
       "name": "Rallly",
       "upstream": "https://github.com/lukevella/rallly",
@@ -74,6 +158,20 @@
         "在另一个窗口打开分享链接，以新参与者名字投票",
         "发起人看到投票汇总并选定最终时间",
         "在投票下留言评论"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "excalidraw",
+      "name": "Excalidraw",
+      "upstream": "https://github.com/excalidraw/excalidraw",
+      "tier": "B",
+      "features": [
+        "两个窗口加入同一协作房间：一个窗口画的图形和鼠标指针实时出现在另一个窗口",
+        "在协作房间里插入一张本地图片，另一个窗口也显示出这张图片",
+        "关掉所有窗口后重开应用，用同一个房间链接再加入，之前画的内容（含图片）还在",
+        "生成只读分享链接，清空画布后在应用里打开这个链接，原图完整恢复（含图片）",
+        "在一个窗口停止协作，确认后本窗口保留当前画面，另一个窗口不再收到它的改动"
       ],
       "warmup": false
     },
@@ -144,6 +242,20 @@
         "总览显示持仓、市值和收益",
         "导出 JSON 后删除一条交易，再导入恢复",
         "分析页图表正常显示"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "cryptpad",
+      "name": "CryptPad",
+      "upstream": "https://github.com/cryptpad/cryptpad",
+      "tier": "B",
+      "features": [
+        "注册账号（用户名 + 密码）并登录；退出后再用同一账号登录，云盘里的文档都在",
+        "新建富文本文档，输入文字并设置加粗、列表等格式；关闭应用重开后从云盘打开，内容还在",
+        "两个窗口登录同一账号、打开同一文档，一边输入另一边实时出现",
+        "新建电子表格，填几个数并写求和公式，重开后数据和计算结果都在",
+        "新建看板，加列和卡片并把卡片拖到另一列，另一个窗口实时看到变化"
       ],
       "warmup": false
     },
