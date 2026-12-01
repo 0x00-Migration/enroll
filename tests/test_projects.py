@@ -63,6 +63,11 @@ class ProjectsTest(unittest.TestCase):
             "feature as number": listing(entry("notes", features=[1])),
             "time without offset": {**listing(), "contest": {"opens": "2026-12-01T00:00:00", "closes": "2026-12-07T23:59:59+08:00"}},
             "window closing first": {**listing(), "warmup": {"opens": "2026-11-29T00:00:00+08:00", "closes": "2026-11-27T00:00:00+08:00"}},
+            "reserved without until": listing(entry("notes", reserved={"for": "alice"})),
+            "reserved until without offset": listing(entry("notes", reserved={"for": "alice", "until": "2026-12-03T20:00:00"})),
+            "reserved for a bad login": listing(entry("notes", reserved={"for": "@alice", "until": "2026-12-03T20:00:00+08:00"})),
+            "reserved as text": listing(entry("notes", reserved="alice")),
+            "reserved warm-up project": listing(entry("notes", warmup=True, reserved={"for": "alice", "until": "2026-12-03T20:00:00+08:00"})),
         }
         for case, data in broken.items():
             with self.subTest(case=case), self.assertRaises(ValueError):
@@ -75,6 +80,19 @@ class ProjectsTest(unittest.TestCase):
     def test_project_fields_are_read(self):
         project = projects.parse(listing(entry("excalidraw", tier="S", features=["画图"]))).projects["excalidraw"]
         self.assertEqual(project, projects.Project("excalidraw", "Excalidraw", "https://github.com/up/excalidraw", "S", ("画图",), False))
+
+    def test_reserved_project_holds_for_its_nominator_until_the_time(self):
+        project = projects.parse(listing(entry("notes", reserved={"for": "Alice", "until": "2026-12-03T20:00:00+08:00"}))).projects["notes"]
+        until = projects.moment("2026-12-03T20:00:00+08:00")
+        self.assertEqual(project.reserved, ("Alice", until))
+        self.assertIsNone(project.reserved_against("alice", until - projects.timedelta(seconds=1)), "the nominator, in any case")
+        self.assertEqual(project.reserved_against("bob", until - projects.timedelta(seconds=1)), "Alice")
+        self.assertIsNone(project.reserved_against("bob", until))
+        self.assertIsNone(projects.parse(listing(entry("notes"))).projects["notes"].reserved_against("bob", until))
+
+    def test_page_shows_who_a_project_is_reserved_for_and_until_when(self):
+        page = projects.render(projects.parse(listing(entry("notes", reserved={"for": "alice", "until": "2026-12-03T12:00:00Z"}))))
+        self.assertIn("| `notes` | [Notes](https://github.com/up/notes)<br>提名人 @alice 优先领, 到 2026-12-03 20:00 (北京时间) | A |", page)
 
 
 if __name__ == "__main__":

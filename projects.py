@@ -18,6 +18,7 @@ APP_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 APP_NAME_MAX = 40
 BEIJING = timezone(timedelta(hours=8))
 FIELDS = {"id": str, "name": str, "upstream": str, "tier": str, "features": list, "warmup": bool}
+GITHUB_LOGIN = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}")
 
 
 def moment(text):
@@ -48,6 +49,15 @@ class Project:
     tier: str
     features: tuple
     warmup: bool
+    # A nominated project is held for its nominator for a while after it joins the list: (login, until).
+    reserved: tuple = None
+
+    def reserved_against(self, login, when):
+        """The nominator holding the project at `when` against `login`, or None when the player may claim it."""
+        if self.reserved is None:
+            return None
+        holder, until = self.reserved
+        return holder if when < until and login.lower() != holder.lower() else None
 
 
 @dataclass(frozen=True)
@@ -79,7 +89,20 @@ def parse_project(raw):
         raise ValueError(f"projects.json: id {raw['id']!r} must be 1 to {APP_NAME_MAX} lowercase letters, digits or single hyphens.")
     if not all(isinstance(feature, str) for feature in raw["features"]):
         raise ValueError(f"projects.json: the features of {raw['id']!r} must be strings.")
-    return Project(raw["id"], raw["name"], raw["upstream"], raw["tier"], tuple(raw["features"]), raw["warmup"])
+    return Project(raw["id"], raw["name"], raw["upstream"], raw["tier"], tuple(raw["features"]), raw["warmup"], parse_reserved(raw))
+
+
+def parse_reserved(raw):
+    """The optional "reserved": {"for": <nominator's GitHub login>, "until": <time>} of a nominated project."""
+    if "reserved" not in raw:
+        return None
+    reserved = raw["reserved"]
+    if not (isinstance(reserved, dict) and set(reserved) == {"for", "until"} and isinstance(reserved["for"], str)
+            and isinstance(reserved["until"], str) and GITHUB_LOGIN.fullmatch(reserved["for"])):
+        raise ValueError(f"projects.json: reserved of {raw['id']!r} must be {{\"for\": <GitHub login>, \"until\": <time>}}.")
+    if raw["warmup"]:
+        raise ValueError(f"projects.json: {raw['id']!r} is a warm-up project, which anyone may claim; it cannot be reserved.")
+    return reserved["for"], moment(reserved["until"])
 
 
 def parse(data):
@@ -130,6 +153,13 @@ def cell(text):
     return text.replace("|", "\\|").replace("\n", " ")
 
 
+def reserved_note(project):
+    if project.reserved is None:
+        return ""
+    holder, until = project.reserved
+    return f"<br>提名人 @{holder} 优先领, 到 {until.astimezone(BEIJING).strftime('%Y-%m-%d %H:%M')} (北京时间)"
+
+
 def render(catalog):
     lines = ["# 项目列表", "", "<!-- projects.py 从 projects.json 生成, 不要手改. -->", ""]
     if not catalog.projects:
@@ -140,13 +170,13 @@ def render(catalog):
         "- 热身赛项目谁都能领, 只能在热身赛时间内领.",
         "- 正式赛项目只能在正式赛时间内领, 同一时间只归一个人: 有人领了, 别人就领不了, 直到他放弃, 或者他领了之后一直没有 push, 项目被收回.",
         "- 不想做了, 开「放弃项目」issue: 仓库归档 (只读, 仍然公开), 正式赛项目回到列表.",
-        "- 想加项目, 开「提名项目」issue, 维护者审核后加进列表.",
+        "- 想加项目, 开「提名项目」issue, 维护者审核后加进列表. 加进列表后的一段时间里只有提名人能领, 列表里写着到几点.",
     ]
     for title, warmup, period in (("热身赛项目", True, catalog.warmup), ("正式赛项目", False, catalog.contest)):
         listed = [project for project in catalog.projects.values() if project.warmup == warmup]
         if listed:
             lines += ["", f"## {title}", "", f"领取时间: {period}.", "", "| id | 项目 | 档位 | 核心功能 |", "|-|-|-|-|"]
-            lines += [f"| `{project.id}` | [{cell(project.name)}]({project.upstream}) | {cell(project.tier)} | "
+            lines += [f"| `{project.id}` | [{cell(project.name)}]({project.upstream}){reserved_note(project)} | {cell(project.tier)} | "
                       f"{'<br>'.join(map(cell, project.features))} |" for project in listed]
     return "\n".join(lines) + "\n"
 

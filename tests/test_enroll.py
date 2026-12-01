@@ -373,6 +373,34 @@ class ListModeTest(unittest.TestCase):
                 self.assertEqual(state(api), before)
 
 
+class ReservedTest(unittest.TestCase):
+    UNTIL = CONTEST_TIME + timedelta(hours=24)
+
+    def catalog(self):
+        return projects.parse(listing(entry("excalidraw", reserved={"for": "alice", "until": self.UNTIL.isoformat()})))
+
+    def claim(self, api, applicant, now):
+        return enroll.enroll(api, ORG, applicant, "excalidraw", sleep=lambda _: None, catalog=self.catalog(), now=now, clock=lambda: api.now)
+
+    def test_only_the_nominator_claims_a_reserved_project_before_its_time(self):
+        api = FakeGitHub()
+        before = state(api)
+        with self.assertRaisesRegex(enroll.Refusal, "@alice 提名的项目, 2026-12-03 12:00"):
+            self.claim(api, BOB, self.UNTIL - timedelta(seconds=1))
+        self.assertEqual(state(api), before, "a refused claim creates nothing")
+        self.assertEqual(self.claim(api, ALICE, CONTEST_TIME)[0], "https://github.com/org/app-excalidraw-alice")
+
+    def test_anyone_claims_a_reserved_project_from_its_time(self):
+        api = FakeGitHub()
+        self.assertEqual(self.claim(api, BOB, self.UNTIL)[0], "https://github.com/org/app-excalidraw-bob")
+
+    def test_the_refusal_reaches_the_issue(self):
+        api = FakeGitHub()
+        issues = open_issue(api, form("excalidraw"), user=BOB, opened=CONTEST_TIME, catalog=self.catalog())
+        self.assertIn("之前只有提名人能领", issues.comments[7][-1])
+        self.assertEqual(set(api.repos), {"org/app-template"})
+
+
 class ExclusiveTest(unittest.TestCase):
     def test_contest_project_held_by_another_player_is_refused(self):
         api = FakeGitHub()

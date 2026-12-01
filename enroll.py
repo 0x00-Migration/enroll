@@ -180,6 +180,10 @@ def enroll(api, org, applicant, app, template=TEMPLATE, prefix=PREFIX, sleep=tim
         raise Refusal("提交 issue 之后 GitHub 用户名变了. 请用现在的账号重新开一个 issue.")
     if student["type"] != "User":
         raise Refusal("只接受个人 GitHub 账号.")
+    holder = None if project is None else project.reserved_against(student["login"], now)
+    if holder is not None:
+        until = project.reserved[1].astimezone(projects.BEIJING).strftime("%Y-%m-%d %H:%M")
+        raise Refusal(f"`{project.id}` 是 @{holder} 提名的项目, {until} (北京时间) 之前只有提名人能领. 到时间以后再开一个 issue.")
 
     template = f"{org}/{template}"
     name = f"{prefix}{app}-{student['login']}"
