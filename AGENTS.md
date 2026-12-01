@@ -11,6 +11,7 @@
   只许小写字母、数字和单个 `-` 连接, 最多 40 个字符 (规则是 `projects.py` 的 `APP_NAME`). 改表单里这一项的 label 要同时改 `APP_LABEL`.
 - `.github/ISSUE_TEMPLATE/give-up.yml`: 放弃表单, 标题固定为 `放弃项目`, 也用「应用名」这一项.
 - `.github/ISSUE_TEMPLATE/nominate.yml`: 提名表单, 标题默认 `提名项目: `, 机器人不理.
+- `.github/ISSUE_TEMPLATE/score-appeal.yml`: 分数申诉表单, 标题默认 `分数申诉: `, 机器人不理, 维护者 1 天内在 issue 里答复; 项目 id 字段的 id 是 `app`, 官网可以用 `?template=score-appeal.yml&app=<id>` 预填.
   机器人只处理标题正好是 `领取仓库` 或 `放弃项目` 的 issue, 别的都不理; 表单的标题和 label 是否和代码一致、workflow 是否放进这两种标题, 由测试检查.
   领取表单和提名表单里 `PROJECTS.md` 的链接写死了组织 `0x00-Migration`, 换组织要一起改.
 - `.github/workflows/enroll.yml`: 标题含 `领取仓库` 或 `放弃项目` 的 issue 打开时运行 `enroll.py` (机器人再按去掉首尾空格的完整标题分辨; 标题被改过、只是含有这两个词的, 比如 `领取仓库karakeep`, 不领也不放弃, 回复「标题要和表单里的一样」并关掉 issue); 手动运行可填 issue 号重试.

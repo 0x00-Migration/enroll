@@ -1,0 +1,41 @@
+name: 分数申诉
+description: 对推荐清单里某个项目的难度分有疑问, 认领前提出, 主办方 1 天内答复
+title: "分数申诉: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        难度分按 0x00.community 推荐清单页「难度怎么分」逐项判定, 每一项都能对着项目自己的代码核对. 你觉得哪一项判错了 (比如代码里根本没有那个依赖、那个卡点), 写明哪一项和依据. 机器人不处理申诉, 主办方 1 天内在这个 issue 里答复.
+
+        - 确实判错的会改正, 清单上注明改过; 平台后来新增的能力不算判错, 分数不因此改.
+        - 标题冒号后面写项目 id.
+  - type: input
+    id: app
+    attributes:
+      label: 项目 id
+      description: 推荐清单卡片上的「认领 id」.
+      placeholder: karakeep
+    validations:
+      required: true
+  - type: dropdown
+    id: item
+    attributes:
+      label: 哪一项
+      options:
+        - 后端形态
+        - 数据层
+        - 外部程序
+        - 进程与实时
+        - 页面
+        - 功能改造
+        - 规模
+        - 档位 / 其他
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 依据
+      description: 你认为应该是几分, 为什么. 给出代码位置 (文件路径、行号或链接) 最好.
+    validations:
+      required: true

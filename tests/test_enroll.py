@@ -629,8 +629,11 @@ class IssueTest(unittest.TestCase):
                 text = (forms / name).read_text(encoding="utf-8")
                 self.assertIn(f"\ntitle: {title}\n", text)
                 self.assertIn(f"\n      label: {enroll.APP_LABEL}\n", text)
-        nomination = re.search(r'^title: "(.*)"$', (forms / "nominate.yml").read_text(encoding="utf-8"), re.M)[1]
-        self.assertNotIn(nomination.strip(), enroll.ROUTES)
+        for name in ("nominate.yml", "score-appeal.yml"):
+            with self.subTest(form=name):
+                title = re.search(r'^title: "(.*)"$', (forms / name).read_text(encoding="utf-8"), re.M)[1].strip()
+                self.assertNotIn(title, enroll.ROUTES)
+                self.assertFalse(any(form in title for form in enroll.ROUTES), "the enroll job does not even start for it")
 
     def test_contest_claim_reply_explains_giving_up_and_idle_release(self):
         cases = [("contest project", "excalidraw", CONTEST_TIME, CATALOG, True),
