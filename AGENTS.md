@@ -13,7 +13,7 @@
 - `.github/ISSUE_TEMPLATE/nominate.yml`: 提名表单, 标题默认 `提名项目: `, 机器人不理.
   机器人只处理标题正好是 `领取仓库` 或 `放弃项目` 的 issue, 别的都不理; 表单的标题和 label 是否和代码一致、workflow 是否放进这两种标题, 由测试检查.
   领取表单和提名表单里 `PROJECTS.md` 的链接写死了组织 `0x00-Migration`, 换组织要一起改.
-- `.github/workflows/enroll.yml`: 标题含 `领取仓库` 或 `放弃项目` 的 issue 打开时运行 `enroll.py` (机器人再按去掉首尾空格的完整标题分辨); 手动运行可填 issue 号重试.
+- `.github/workflows/enroll.yml`: 标题含 `领取仓库` 或 `放弃项目` 的 issue 打开时运行 `enroll.py` (机器人再按去掉首尾空格的完整标题分辨; 标题被改过、只是含有这两个词的, 比如 `领取仓库karakeep`, 不领也不放弃, 回复「标题要和表单里的一样」并关掉 issue); 手动运行可填 issue 号重试.
   这些 job 排成一队, 一次只跑一个 (job 级 concurrency 组 `enroll`), 两个人不会同时领到同一个项目. 提名和别的 issue 不跑机器人.
 - `.github/workflows/idle.yml` (`Release idle claims`): 每小时运行一次 `idle.py`, 也可以手动运行; 和领取在同一个 job 级 concurrency 组里排队.
 - `enroll.py`: 领取和放弃, 可重复运行 (中途失败重跑会接着做, 不会重复建仓库、重复邀请或重复归档).

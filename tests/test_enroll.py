@@ -603,12 +603,24 @@ class IssueTest(unittest.TestCase):
         api = FakeGitHub()
         open_issue(api, form("notes"))
         before = state(api)
-        for title, body in [("提名项目: excalidraw", form("todo")), ("提名项目", give_up_form("notes")),
-                            ("领取仓库 2", form("todo")), ("放弃", give_up_form("notes"))]:
+        for title, body in [("提名项目: excalidraw", form("todo")), ("提名项目", give_up_form("notes")), ("放弃", give_up_form("notes"))]:
             with self.subTest(title=title):
                 issues = open_issue(api, body, title=title)
                 self.assertEqual((issues.comments, issues.issue["state"]), ({}, "open"))
                 self.assertEqual(state(api), before)
+
+    def test_an_edited_form_title_is_answered_and_closed_without_acting(self):
+        api = FakeGitHub()
+        open_issue(api, form("notes"))
+        before = state(api)
+        for title, body, meant in [("领取仓库karakeep", form("todo"), enroll.TITLE), ("领取仓库 2", form("todo"), enroll.TITLE),
+                                   ("放弃项目 notes", give_up_form("notes"), enroll.GIVE_UP_TITLE)]:
+            with self.subTest(title=title):
+                issues = open_issue(api, body, title=title)
+                self.assertEqual(issues.comments[7], [f"@alice 这个 issue 没有处理: 标题要和表单里的一样, 就是「{meant}」, 机器人只认这个标题. "
+                                                      "请从表单重新开一个 issue, 标题不要改.\n"])
+                self.assertEqual((issues.issue["state"], issues.issue["state_reason"]), ("closed", "not_planned"))
+                self.assertEqual(state(api), before, "nothing is claimed or given up")
 
     def test_issue_forms_carry_the_titles_and_the_field_the_bot_reads(self):
         forms = Path(__file__).resolve().parents[1] / ".github" / "ISSUE_TEMPLATE"

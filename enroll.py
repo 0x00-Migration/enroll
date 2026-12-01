@@ -304,9 +304,19 @@ def main():
         return 0
     path = f"repos/{hub}/issues/{issue['number']}"
     login = issue["user"]["login"]
-    route = ROUTES.get(issue["title"].strip())
+    title = issue["title"].strip()
+    route = ROUTES.get(title)
     if route is None:
-        print("Not an enrollment issue; ignored.")
+        # The workflow starts for any title that contains a form's title; one edited away from it (say 领取仓库karakeep)
+        # is not taken, and its opener is told why rather than left waiting for a reply.
+        meant = next((form for form in ROUTES if form in title), None)
+        if meant is None:
+            print("Not an enrollment issue; ignored.")
+            return 0
+        issues.post(path + "/comments", {"body": f"@{login} 这个 issue 没有处理: 标题要和表单里的一样, 就是「{meant}」, 机器人只认这个标题. "
+                                                 "请从表单重新开一个 issue, 标题不要改.\n"})
+        issues.patch(path, {"state": "closed", "state_reason": "not_planned"})
+        print(f"Title {title!r} is not {meant!r}; asked the opener to open the form again.")
         return 0
     handle, failure = route
     try:
