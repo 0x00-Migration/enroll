@@ -9,20 +9,6 @@
   },
   "projects": [
     {
-      "id": "documenso",
-      "name": "Documenso",
-      "upstream": "https://github.com/documenso/documenso",
-      "tier": "A",
-      "features": [
-        "首次打开用本机账号登录（不依赖邮件），上传一个 PDF 新建文档",
-        "把自己加为签署人，放签名、姓名、日期字段，发送时选不发邮件；在文档列表点签署，手写签名后完成",
-        "再建一份有两个签署人的文档：在另一个窗口打开第二个签署人的签署链接并签完，文档状态变为已完成",
-        "下载已完成的 PDF：签名、姓名、日期在对应位置，末尾附签署证书页，用 PDF 阅读器能看到文档带数字签名",
-        "文档的审计日志列出创建、发送、打开、签署、完成各步"
-      ],
-      "warmup": false
-    },
-    {
       "id": "hoppscotch",
       "name": "Hoppscotch",
       "upstream": "https://github.com/hoppscotch/hoppscotch",
@@ -33,6 +19,20 @@
         "新建团队工作区并在里面建集合；切回个人工作区看不到它，切回团队又能看到",
         "给集合建 Mock 服务器并给某个请求存一个示例响应；向 Mock 地址发请求，返回这个示例，Mock 日志里有这次调用",
         "发过的请求出现在历史里；退出登录再登录，历史和环境变量都还在"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "documenso",
+      "name": "Documenso",
+      "upstream": "https://github.com/documenso/documenso",
+      "tier": "A",
+      "features": [
+        "首次打开用本机账号登录（不依赖邮件），上传一个 PDF 新建文档",
+        "把自己加为签署人，放签名、姓名、日期字段，发送时选不发邮件；在文档列表点签署，手写签名后完成",
+        "再建一份有两个签署人的文档：在另一个窗口打开第二个签署人的签署链接并签完，文档状态变为已完成",
+        "下载已完成的 PDF：签名、姓名、日期在对应位置，末尾附签署证书页，用 PDF 阅读器能看到文档带数字签名",
+        "文档的审计日志列出创建、发送、打开、签署、完成各步"
       ],
       "warmup": false
     },
@@ -51,20 +51,6 @@
       "warmup": false
     },
     {
-      "id": "strapi",
-      "name": "Strapi",
-      "upstream": "https://github.com/strapi/strapi",
-      "tier": "A",
-      "features": [
-        "首次创建管理员进入后台",
-        "用内容类型构建器新建一个集合类型（含文本、富文本、媒体字段），保存后应用自动重启，内容管理器里出现这个类型",
-        "新建、编辑、发布条目，上传图片到媒体库",
-        "在应用内的 API 文档页（官方 documentation 插件）请求 GET /api/<集合>，返回已发布的条目，草稿不出现",
-        "把已发布条目改了只存草稿，接口仍返回旧版本；再次发布后返回新版本"
-      ],
-      "warmup": false
-    },
-    {
       "id": "docmost",
       "name": "Docmost",
       "upstream": "https://github.com/docmost/docmost",
@@ -79,16 +65,16 @@
       "warmup": false
     },
     {
-      "id": "linkwarden",
-      "name": "Linkwarden",
-      "upstream": "https://github.com/linkwarden/linkwarden",
+      "id": "teable",
+      "name": "Teable",
+      "upstream": "https://github.com/teableio/teable",
       "tier": "A",
       "features": [
-        "注册账号（用户名 + 密码）并登录",
-        "新建集合和子集合，添加书签并填写名称、描述、标签；按标签筛选、按关键字搜索都能找到它",
-        "上传一张本地图片和一个 PDF 作为书签：图片在列表里有预览图，两者点开都能在应用里查看",
-        "导入浏览器导出的书签 HTML 文件，书签按原来的文件夹出现在集合里",
-        "把集合共享给另一个注册用户并只给查看权限，换那个账号登录后能看到集合但不能编辑；把集合设为公开，退出登录后在应用里打开公开链接能只读浏览"
+        "注册账号（邮箱 + 密码，不需要邮件验证）并登录",
+        "新建空间、数据库和数据表，添加文本、数字、单选、日期字段并录入记录；在网格视图里筛选和排序",
+        "添加公式字段（如 数量×单价），再建第二张表用关联字段连起来并加汇总字段；改源数据后公式和汇总结果自动更新",
+        "两个窗口打开同一张表，一个窗口改单元格、加记录，另一个窗口实时看到",
+        "导入一个 CSV 文件生成新表，行数和列与文件一致；新建看板视图按单选字段分列"
       ],
       "warmup": false
     },
@@ -103,20 +89,6 @@
         "在应用里打开问卷链接（另一个窗口），填写并提交两份答卷",
         "问卷汇总页显示答卷数和每道题的统计，答卷列表能看到每份答卷的内容",
         "按某道题的答案筛选答卷，再把答卷导出为 CSV"
-      ],
-      "warmup": false
-    },
-    {
-      "id": "homarr",
-      "name": "Homarr",
-      "upstream": "https://github.com/homarr-labs/homarr",
-      "tier": "A",
-      "features": [
-        "首次引导创建管理员",
-        "新建看板，加入应用、书签、时钟等组件并调整布局",
-        "添加一个指向 https://github.com 的应用磁贴，1 分钟内显示在线；指向一个不存在的地址显示离线",
-        "多个看板之间切换，设为首页",
-        "新建用户并加入一个组，给该组授予某看板的权限，用新用户登录后只能看到这个看板"
       ],
       "warmup": false
     },
@@ -149,6 +121,20 @@
       "warmup": false
     },
     {
+      "id": "homarr",
+      "name": "Homarr",
+      "upstream": "https://github.com/homarr-labs/homarr",
+      "tier": "A",
+      "features": [
+        "首次引导创建管理员",
+        "新建看板，加入应用、书签、时钟等组件并调整布局",
+        "添加一个指向 https://github.com 的应用磁贴，1 分钟内显示在线；指向一个不存在的地址显示离线",
+        "多个看板之间切换，设为首页",
+        "新建用户并加入一个组，给该组授予某看板的权限，用新用户登录后只能看到这个看板"
+      ],
+      "warmup": false
+    },
+    {
       "id": "rallly",
       "name": "Rallly",
       "upstream": "https://github.com/lukevella/rallly",
@@ -172,6 +158,20 @@
         "关掉所有窗口后重开应用，用同一个房间链接再加入，之前画的内容（含图片）还在",
         "生成只读分享链接，清空画布后在应用里打开这个链接，原图完整恢复（含图片）",
         "在一个窗口停止协作，确认后本窗口保留当前画面，另一个窗口不再收到它的改动"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "strapi",
+      "name": "Strapi",
+      "upstream": "https://github.com/strapi/strapi",
+      "tier": "B",
+      "features": [
+        "首次创建管理员进入后台",
+        "用内容类型构建器新建一个集合类型（含文本、富文本、媒体字段），保存后应用自动重启，内容管理器里出现这个类型",
+        "新建、编辑、发布条目，上传图片到媒体库",
+        "在应用内的 API 文档页（官方 documentation 插件）请求 GET /api/<集合>，返回已发布的条目，草稿不出现",
+        "把已发布条目改了只存草稿，接口仍返回旧版本；再次发布后返回新版本"
       ],
       "warmup": false
     },
@@ -204,16 +204,30 @@
       "warmup": false
     },
     {
-      "id": "actual-budget",
-      "name": "Actual Budget",
-      "upstream": "https://github.com/actualbudget/actual",
+      "id": "wekan",
+      "name": "WeKan",
+      "upstream": "https://github.com/wekan/wekan",
       "tier": "B",
       "features": [
-        "首次打开设置服务器密码并登录（服务器就是应用自带的后端，不用填地址），退出后要输密码才能再进；不能选「Don't use a server」",
-        "新建预算、添加账户、录入交易，按分类分配预算，余额结转到下个月",
-        "导入 CSV 或 OFX 交易文件",
-        "报表（净资产、现金流）正常显示",
-        "文件列表里这个预算显示为已同步；关闭文件并删除本机副本，再从文件列表下载打开，账户和交易都还在"
+        "注册本地账号并登录（不配邮件也能注册）",
+        "新建看板，加列表和卡片，把卡片拖到另一个列表，重开应用后位置不变",
+        "两个窗口打开同一看板：一个窗口新建或移动卡片，另一个窗口不刷新就跟着变",
+        "卡片上加标签、截止日期、清单和评论，上传一张图片附件后卡片上能看到",
+        "按标签筛选卡片，只显示带这个标签的卡片"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "linkwarden",
+      "name": "Linkwarden",
+      "upstream": "https://github.com/linkwarden/linkwarden",
+      "tier": "B",
+      "features": [
+        "注册账号（用户名 + 密码）并登录",
+        "新建集合和子集合，添加书签并填写名称、描述、标签；按标签筛选、按关键字搜索都能找到它",
+        "上传一张本地图片和一个 PDF 作为书签：图片在列表里有预览图，两者点开都能在应用里查看",
+        "导入浏览器导出的书签 HTML 文件，书签按原来的文件夹出现在集合里",
+        "把集合共享给另一个注册用户并只给查看权限，换那个账号登录后能看到集合但不能编辑；把集合设为公开，退出登录后在应用里打开公开链接能只读浏览"
       ],
       "warmup": false
     },
@@ -232,16 +246,16 @@
       "warmup": false
     },
     {
-      "id": "ghostfolio",
-      "name": "Ghostfolio",
-      "upstream": "https://github.com/ghostfolio/ghostfolio",
+      "id": "habitica",
+      "name": "Habitica",
+      "upstream": "https://github.com/HabitRPG/habitica",
       "tier": "B",
       "features": [
-        "点 Get started 生成安全令牌，退出后用令牌重新登录；第一个用户自动成为管理员",
-        "新建账户，添加买入、卖出交易（股票、ETF）",
-        "总览显示持仓、市值和收益",
-        "导出 JSON 后删除一条交易，再导入恢复",
-        "分析页图表正常显示"
+        "用用户名、邮箱和密码注册本地账号（不发邮件），退出后能重新登录",
+        "新建习惯、每日任务、待办；勾选待办后顶栏的经验和金币增加，关掉应用再打开数值不丢",
+        "新建一个 10 金币的自定义奖励并兑换，金币减少 10；金币不够时兑换失败",
+        "给待办加清单子项和标签，按标签筛选只显示带这个标签的任务",
+        "新建队伍并在队伍聊天里发一条消息；在另一个窗口打开队伍页面能看到这条消息"
       ],
       "warmup": false
     },
@@ -260,30 +274,16 @@
       "warmup": false
     },
     {
-      "id": "convertx",
-      "name": "ConvertX",
-      "upstream": "https://github.com/C4illin/ConvertX",
+      "id": "actual-budget",
+      "name": "Actual Budget",
+      "upstream": "https://github.com/actualbudget/actual",
       "tier": "B",
       "features": [
-        "注册登录",
-        "PNG 转 WebP（vips 或 ffmpeg）并下载结果",
-        "Markdown 转 DOCX（pandoc）",
-        "MP4 转 MP3（ffmpeg）",
-        "历史记录里看到转换过的文件并能重新下载"
-      ],
-      "warmup": false
-    },
-    {
-      "id": "etherpad",
-      "name": "Etherpad",
-      "upstream": "https://github.com/ether/etherpad",
-      "tier": "B",
-      "features": [
-        "新建 pad，输入文字并设置加粗、列表等格式",
-        "两个窗口打开同一个 pad，一边输入另一边实时出现",
-        "时间滑块回放历史版本",
-        "导出为 HTML 和纯文本",
-        "聊天框发的消息另一个窗口收到"
+        "首次打开设置服务器密码并登录（服务器就是应用自带的后端，不用填地址），退出后要输密码才能再进；不能选「Don't use a server」",
+        "新建预算、添加账户、录入交易，按分类分配预算，余额结转到下个月",
+        "导入 CSV 或 OFX 交易文件",
+        "报表（净资产、现金流）正常显示",
+        "文件列表里这个预算显示为已同步；关闭文件并删除本机副本，再从文件列表下载打开，账户和交易都还在"
       ],
       "warmup": false
     },
@@ -302,6 +302,20 @@
       "warmup": false
     },
     {
+      "id": "ghostfolio",
+      "name": "Ghostfolio",
+      "upstream": "https://github.com/ghostfolio/ghostfolio",
+      "tier": "B",
+      "features": [
+        "点 Get started 生成安全令牌，退出后用令牌重新登录；第一个用户自动成为管理员",
+        "新建账户，添加买入、卖出交易（股票、ETF）",
+        "总览显示持仓、市值和收益",
+        "导出 JSON 后删除一条交易，再导入恢复",
+        "分析页图表正常显示"
+      ],
+      "warmup": false
+    },
+    {
       "id": "hedgedoc",
       "name": "HedgeDoc",
       "upstream": "https://github.com/hedgedoc/hedgedoc",
@@ -312,20 +326,6 @@
         "上传图片插入笔记，正常显示（存本地）",
         "以只读发布页和幻灯片模式查看",
         "注册登录后在历史列表看到自己的笔记"
-      ],
-      "warmup": false
-    },
-    {
-      "id": "zipline",
-      "name": "Zipline",
-      "upstream": "https://github.com/diced/zipline",
-      "tier": "B",
-      "features": [
-        "首次创建管理员并登录后台",
-        "网页上传文件和图片，得到访问链接并能打开",
-        "创建短链接，在应用内打开短链接能跳到原地址",
-        "文件列表里搜索、删除文件，查看统计",
-        "新建文件夹整理文件"
       ],
       "warmup": false
     },
@@ -357,15 +357,16 @@
       "warmup": false
     },
     {
-      "id": "pigallery2",
-      "name": "PiGallery 2",
-      "upstream": "https://github.com/bpatrik/pigallery2",
+      "id": "convertx",
+      "name": "ConvertX",
+      "upstream": "https://github.com/C4illin/ConvertX",
       "tier": "B",
       "features": [
-        "用默认管理员登录，图库目录指向应用自带的示例照片（或设置里指定的目录），扫描后按文件夹浏览缩略图",
-        "打开大图，左右切换，查看 EXIF 信息",
-        "按文件名、日期搜索照片",
-        "生成分享链接，退出登录后在应用里打开能查看"
+        "注册登录",
+        "PNG 转 WebP（vips 或 ffmpeg）并下载结果",
+        "Markdown 转 DOCX（pandoc）",
+        "MP4 转 MP3（ffmpeg）",
+        "历史记录里看到转换过的文件并能重新下载"
       ],
       "warmup": false
     },
@@ -408,6 +409,20 @@
         "用 http request 节点请求外网接口，调试面板显示返回内容",
         "导出流程为 JSON 再导入，流程一致",
         "重开应用后已部署的流程还在"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "etherpad",
+      "name": "Etherpad",
+      "upstream": "https://github.com/ether/etherpad",
+      "tier": "C",
+      "features": [
+        "新建 pad，输入文字并设置加粗、列表等格式",
+        "两个窗口打开同一个 pad，一边输入另一边实时出现",
+        "时间滑块回放历史版本",
+        "导出为 HTML 和纯文本",
+        "聊天框发的消息另一个窗口收到"
       ],
       "warmup": false
     },
@@ -467,6 +482,20 @@
       "warmup": false
     },
     {
+      "id": "zipline",
+      "name": "Zipline",
+      "upstream": "https://github.com/diced/zipline",
+      "tier": "C",
+      "features": [
+        "首次创建管理员并登录后台",
+        "网页上传文件和图片，得到访问链接并能打开",
+        "创建短链接，在应用内打开短链接能跳到原地址",
+        "文件列表里搜索、删除文件，查看统计",
+        "新建文件夹整理文件"
+      ],
+      "warmup": false
+    },
+    {
       "id": "bytestash",
       "name": "ByteStash",
       "upstream": "https://github.com/jordan-dalby/ByteStash",
@@ -477,6 +506,19 @@
         "编辑、删除片段，重开应用后数据还在",
         "按分类筛选、按关键字搜索",
         "生成分享链接；退出登录后在应用里打开该链接，能只读查看且不能编辑"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "pigallery2",
+      "name": "PiGallery 2",
+      "upstream": "https://github.com/bpatrik/pigallery2",
+      "tier": "C",
+      "features": [
+        "用默认管理员登录，图库目录指向应用自带的示例照片（或设置里指定的目录），扫描后按文件夹浏览缩略图",
+        "打开大图，左右切换，查看 EXIF 信息",
+        "按文件名、日期搜索照片",
+        "生成分享链接，退出登录后在应用里打开能查看"
       ],
       "warmup": false
     },
@@ -523,19 +565,6 @@
       "warmup": false
     },
     {
-      "id": "psitransfer",
-      "name": "PsiTransfer",
-      "upstream": "https://github.com/psi-4ward/psitransfer",
-      "tier": "C",
-      "features": [
-        "选多个文件上传，显示进度，完成后得到下载链接",
-        "在应用里打开下载链接，能下载单个文件，也能打包下载 zip",
-        "设置下载密码，不输密码不能下载",
-        "设为一次性下载，下载一次后再打开链接提示已失效"
-      ],
-      "warmup": false
-    },
-    {
       "id": "agar-io-clone",
       "name": "Agar.io clone",
       "upstream": "https://github.com/owenashurst/agar.io-clone",
@@ -572,6 +601,19 @@
         "新建卡片并拖到别的列，重开应用后位置不丢",
         "卡片内容保存为应用数据目录下对应列文件夹里的 .md 文件",
         "给卡片加标签，并按标签筛选"
+      ],
+      "warmup": false
+    },
+    {
+      "id": "psitransfer",
+      "name": "PsiTransfer",
+      "upstream": "https://github.com/psi-4ward/psitransfer",
+      "tier": "C",
+      "features": [
+        "选多个文件上传，显示进度，完成后得到下载链接",
+        "在应用里打开下载链接，能下载单个文件，也能打包下载 zip",
+        "设置下载密码，不输密码不能下载",
+        "设为一次性下载，下载一次后再打开链接提示已失效"
       ],
       "warmup": false
     }
