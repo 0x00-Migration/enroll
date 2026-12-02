@@ -58,7 +58,7 @@
 | `ghost` | [Ghost](https://github.com/TryGhost/Ghost) | B | 首次进入创建站点和管理员<br>编辑器里写文章、插入图片、发布，在应用里打开站点首页能看到文章和图片<br>新建页面和标签，文章按标签归类<br>改站点标题和强调色，站点首页随之生效<br>后台新增会员并在列表里看到（不含发邮件） |
 | `calcom` | [Cal.diy](https://github.com/calcom/cal.diy) | B | 注册并设置可预约时间<br>新建一个活动类型<br>在另一个窗口打开预约页并预约<br>预约出现在列表里，能改期和取消 |
 | `siyuan` | [SiYuan](https://github.com/siyuan-note/siyuan) | B | 新建笔记本和文档<br>用块编辑标题、列表、代码块<br>用 (( 引用另一篇文档的块，反链里出现<br>全文搜索找到内容 |
-| `spacedrive` | [Spacedrive](https://github.com/spacedriveapp/spacedrive) | B | 新建库并添加一个位置（目录）<br>索引完成后浏览文件和缩略图<br>给文件加标签并按标签查看<br>搜索找到文件 |
+| `spacedrive` | [Spacedrive](https://github.com/spacedriveapp/spacedrive) | B | 新建库并添加一个位置（目录）<br>索引完成后浏览文件和缩略图<br>打开一个文件查看详情和预览<br>搜索找到文件 |
 | `trilium` | [Trilium Notes](https://github.com/TriliumNext/Trilium) | B | 首次打开选「新建文档」并设置密码；关掉应用再打开，要用这个密码登录<br>新建文本笔记和子笔记，拖动调整层级<br>富文本编辑，插入图片和代码块<br>全文搜索能搜到笔记正文里的词（不只是标题）<br>查看笔记修订历史并恢复旧版本 |
 | `docmost` | [Docmost](https://github.com/docmost/docmost) | B | 首次创建工作区和管理员<br>新建空间和页面，块编辑器里插入图片、表格<br>两个窗口编辑同一页面，实时协同<br>页面树拖动调整顺序；编辑后等 1 分钟以上（应用把 PAGE_HISTORY_INTERVAL 设为 1m），页面历史里看到旧版本并能恢复<br>搜索页面正文里的英文关键词能找到该页面 |
 | `formbricks` | [Formbricks](https://github.com/formbricks/formbricks) | B | 首次打开按引导注册管理员（不需要邮件验证）并创建组织和工作区<br>新建链接问卷，加单选、评分、开放文本三道题并发布<br>在应用里打开问卷链接（另一个窗口），填写并提交两份答卷<br>问卷汇总页显示答卷数和每道题的统计，答卷列表能看到每份答卷的内容<br>按某道题的答案筛选答卷，再把答卷导出为 CSV |
@@ -67,9 +67,11 @@
 | `kener` | [Kener](https://github.com/rajnandan1/kener) | B | 管理员登录<br>新建对测试接口的 HTTP 监控<br>状态页显示可用率<br>登记一次故障并在状态页显示 |
 | `colanode` | [Colanode](https://github.com/colanode/colanode) | B | 注册登录并建工作区<br>两个窗口在频道里实时聊天<br>新建文档并协同编辑<br>建一个数据库视图并加几行 |
 | `worklenz` | [Worklenz](https://github.com/Worklenz/worklenz) | B | 注册登录<br>新建项目和任务<br>在看板、列表、甘特之间切换<br>记录工时并在报表里看到 |
-| `gladys` | [Gladys](https://github.com/GladysAssistant/Gladys) | B | 首次启动创建账号<br>新建房间和一个虚拟设备<br>建场景：定时把设备打开<br>仪表盘实时显示设备状态 |
+| `gladys` | [Gladys](https://github.com/GladysAssistant/Gladys) | B | 首次启动创建账号和房屋<br>在房屋里新建房间<br>建场景：每天定时触发，给自己发一条消息，在消息页收到<br>在仪表盘加一个部件并保存布局，重开后还在 |
 | `usertour` | [Usertour](https://github.com/usertour/usertour) | B | 注册登录<br>新建一个三步引导流程<br>测试页满足条件时弹出引导<br>看到这次引导的完成情况 |
 | `coraltalk` | [Coral Talk](https://github.com/coralproject/talk) | B | 安装时建站点和管理员<br>测试文章页发评论和回复<br>另一个窗口里新评论实时出现<br>在审核队列里拒绝一条评论 |
+| `norish` | [Norish](https://github.com/norish-recipes/norish) | B | 注册登录<br>手动新建一份菜谱<br>把菜谱排进周菜单，生成购物清单<br>两个窗口里勾选购物清单，实时同步 |
+| `haven` | [Haven](https://github.com/ancsemi/Haven) | B | 两个账号注册<br>建服务器和频道<br>两个窗口实时聊天、发图片<br>私信对方 |
 | `ytdlp` | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | B | 贴一个网址，列出标题和可选格式<br>选格式下载，进度实时显示<br>只下载音频存成 MP3<br>下载历史里能打开已下载的文件 |
 | `uptime-kuma` | [Uptime Kuma](https://github.com/louislam/uptime-kuma) | B | 首次进入选择 SQLite 数据库，创建管理员账号<br>添加 HTTP(s) 监控，状态和响应时间图表实时刷新<br>添加「关键字」监控和 DNS 监控（用公共解析器如 1.1.1.1 查 A 记录）各一个，结果正确；不验 Ping 监控<br>暂停、恢复、删除监控<br>新建状态页，选几个监控项发布并能打开 |
 | `vaultwarden` | [Vaultwarden](https://github.com/dani-garcia/vaultwarden) | B | 注册账号并设主密码<br>新建登录条目和安全笔记<br>锁定后解锁，条目还在<br>建组织并共享一个条目 |
@@ -93,7 +95,6 @@
 | `namviek` | [Namviek](https://github.com/hudy9x/namviek) | B | 注册登录<br>新建项目和任务<br>在看板和日历视图之间切换<br>两个窗口里改动实时同步 |
 | `litlyx` | [Litlyx](https://github.com/Litlyx/litlyx) | B | 注册登录并建项目<br>测试页上报访问和一个自定义事件<br>实时面板看到<br>自定义事件报表里看到 |
 | `cytube` | [CyTube](https://github.com/calzoneman/sync) | B | 注册并建频道<br>把一个视频直链加入播放列表<br>两个窗口进同一频道，播放进度同步<br>频道里聊天 |
-| `norish` | [Norish](https://github.com/norish-recipes/norish) | B | 注册登录<br>手动新建一份菜谱<br>把菜谱排进周菜单，生成购物清单<br>两个窗口里勾选购物清单，实时同步 |
 | `trudesk` | [Trudesk](https://github.com/polonel/trudesk) | B | 安装时建管理员<br>客户账号提交工单<br>客服分配、回复、改状态<br>另一个窗口里工单实时更新 |
 | `swetrix` | [Swetrix](https://github.com/Swetrix/swetrix) | B | 注册登录<br>添加项目，测试页上报访问<br>实时面板看到访问<br>测试页抛一个错误，报错页记录到 |
 | `spacedeck` | [Spacedeck](https://github.com/spacedeck/spacedeck-open) | B | 用邀请码（默认 top-sekrit）注册登录，新建空间<br>在空间里加文字、便签、形状，上传图片，并能移动、缩放<br>两个窗口打开同一空间，改动实时同步<br>新建文件夹整理空间 |
@@ -130,7 +131,6 @@
 | `itsaplan` | [itsaplan](https://github.com/croffasia/itsaplan) | B | 注册登录并建工作区<br>新建项目和议题<br>看板拖动议题改状态<br>新建一个周期并加入议题 |
 | `excalidash` | [ExcaliDash](https://github.com/ZimengXiong/ExcaliDash) | B | 登录<br>新建、重命名白板并放进文件夹<br>画图后自动保存，重开还在<br>两个窗口打开同一张白板协同绘制 |
 | `bulwark` | [Bulwark Webmail](https://github.com/bulwarkmail/webmail) | B | 用账号 A 登录收件箱<br>写一封带附件的富文本邮件发给账号 B<br>另一个窗口登录 B，收到并回复<br>按关键字搜索邮件；新建一个日历事件 |
-| `haven` | [Haven](https://github.com/ancsemi/Haven) | B | 两个账号注册<br>建服务器和频道<br>两个窗口实时聊天、发图片<br>私信对方 |
 | `homegallery` | [HomeGallery](https://github.com/xemle/home-gallery) | B | 指定照片文件夹并完成索引<br>按年份浏览时间线<br>视频有预览<br>加标签后按标签搜索 |
 | `fluidcalendar` | [FluidCalendar](https://github.com/dotnetfactory/fluid-calendar) | B | 注册登录<br>新建日历事件<br>新建任务并自动排进空档<br>拖动事件改时间 |
 | `tesseract` | [Tesseract](https://github.com/tesseract-ocr/tesseract) | C | 上传一张英文图片，识别出文字<br>切换到中文识别<br>复制识别结果<br>导出可搜索的 PDF |
@@ -158,27 +158,27 @@
 | `voidauth` | [VoidAuth](https://github.com/voidauth/voidauth) | C | 首次启动创建管理员<br>新建一个 OIDC 客户端<br>测试页发起登录，授权后拿到用户信息<br>新建用户并加入组 |
 | `nightscout` | [Nightscout](https://github.com/nightscout/cgm-remote-monitor) | C | 首次配置<br>用接口写入几条模拟血糖数据<br>曲线实时更新<br>报表页看到这段数据 |
 | `chibisafe` | [chibisafe](https://github.com/chibisafe/chibisafe) | C | 创建管理员并登录<br>上传图片和视频，生成缩略图<br>得到访问链接并在应用里打开<br>新建相册整理文件，加标签后能搜到 |
-| `yuvomi` | [Yuvomi](https://github.com/ulsklyc/yuvomi) | C | 建家庭账号并添加一个成员<br>新建任务和购物清单<br>在共享日历里加事件<br>用另一个成员登录能看到同样的内容 |
+| `yuvomi` | [Yuvomi](https://github.com/ulsklyc/yuvomi) | C | 建家庭并直接创建一个成员账号<br>新建任务和购物清单<br>在共享日历里加事件<br>用另一个成员登录能看到同样的内容 |
 | `mstream` | [mStream](https://github.com/IrosTheBeggar/mStream) | C | 指定音乐文件夹并完成扫描<br>按专辑、艺术家浏览<br>播放一首 MP3、切到下一首<br>新建播放列表并加入歌曲，重开后还在 |
 | `palmr` | [Palmr](https://github.com/kyantech/Palmr) | C | 首次创建管理员<br>上传文件并建分享，设密码和到期时间<br>在应用里打开分享链接，输入密码后下载<br>建反向分享收到一个文件 |
 | `pigallery2` | [PiGallery 2](https://github.com/bpatrik/pigallery2) | C | 用默认管理员登录，图库目录指向应用自带的示例照片（或设置里指定的目录），扫描后按文件夹浏览缩略图<br>打开大图，左右切换，查看 EXIF 信息<br>按文件名、日期搜索照片<br>生成分享链接，退出登录后在应用里打开能查看 |
 | `traduora` | [Traduora](https://github.com/ever-co/ever-traduora) | C | 注册登录<br>新建项目并添加两种语言<br>导入一份 JSON 词条并翻译<br>导出为另一种格式 |
 | `dddforum` | [DDD Forum](https://github.com/stemmlerjs/ddd-forum) | C | 注册登录<br>发帖并评论<br>投票后帖子排序变化<br>查看个人主页 |
-| `talivia` | [Talivia](https://github.com/talivia-group/talivia) | C | 注册登录<br>添加网站，测试页上报访问<br>手工录入一笔收入事件<br>报表里看到收入归因到来源 |
-| `transferzip` | [transfer.zip](https://github.com/robinkarlberg/transfer.zip-web) | C | 注册登录<br>上传文件得到下载链接<br>在应用里打开链接下载<br>设下载次数为 1，下载一次后链接失效 |
+| `talivia` | [Talivia](https://github.com/talivia-group/talivia) | C | 注册登录<br>添加网站，测试页上报访问<br>用手动收款接口（Manual Payment API）录入一笔收入<br>报表里看到收入归因到来源 |
+| `transferzip` | [transfer.zip](https://github.com/robinkarlberg/transfer.zip-web) | C | 注册登录<br>上传文件得到下载链接<br>在应用里打开链接下载<br>发起一个传输请求，在另一个窗口按请求上传后能下载到 |
 | `timeoff` | [TimeOff.Management](https://github.com/timeoff-management/timeoff-management-application) | C | 注册公司并成为管理员<br>添加部门和员工<br>员工提交请假，经理批准后日历上显示<br>查看员工的剩余假期 |
 | `nextchat` | [NextChat](https://github.com/ChatGPTNextWeb/NextChat) | C | 在设置里填接口地址和密钥<br>发消息，回复逐字流式出现<br>新建、重命名、删除会话，重开后会话还在<br>导出一段对话 |
 | `glance` | [Glance](https://github.com/glanceapp/glance) | C | 打开显示默认面板<br>在应用里改配置加一个 RSS 部件，保存后面板出现它<br>加一组书签部件<br>多个页面之间切换 |
 | `pairdrop` | [PairDrop](https://github.com/schlagmichdoch/PairDrop) | C | 两个窗口互相出现在设备列表里<br>窗口 A 发一个文件，窗口 B 收到且内容一致<br>发一段文字消息，对方收到<br>改设备显示名，对方列表里随之变化 |
 | `linkding` | [linkding](https://github.com/sissbruecker/linkding) | C | 创建管理员并登录<br>添加带标签的书签<br>按标签和关键字搜索<br>归档一个书签后它从列表移到归档 |
-| `blinko` | [Blinko](https://github.com/blinkospace/blinko) | C | 注册登录<br>记一条带 #标签 的笔记<br>给笔记附一张图片<br>按标签和关键字筛选<br>归档一条笔记，删除另一条后能从回收站恢复 |
+| `blinko` | [Blinko](https://github.com/blinkospace/blinko) | C | 注册登录<br>记一条带 #标签 的笔记<br>给笔记附一张图片<br>按标签和关键字筛选<br>归档一条笔记后它出现在归档列表 |
 | `fluentreader` | [Fluent Reader](https://github.com/yang991178/fluent-reader) | C | 订阅测试源并显示文章<br>分组管理订阅<br>标记已读、收藏<br>搜索文章 |
-| `idurar` | [IDURAR](https://github.com/idurar/idurar-erp-crm) | C | 管理员登录<br>新建客户和报价<br>把报价转成发票并登记收款<br>下载发票 PDF |
+| `idurar` | [IDURAR](https://github.com/idurar/idurar-erp-crm) | C | 管理员登录<br>新建客户和报价<br>新建一张发票并登记收款<br>下载发票 PDF |
 | `xiaojusurvey` | [XIAOJUSURVEY](https://github.com/didi/xiaoju-survey) | C | 注册登录<br>新建问卷，加多种题型和跳转逻辑<br>发布后在另一个窗口作答<br>统计页看到答卷 |
 | `tileserver` | [TileServer GL](https://github.com/maptiler/tileserver-gl) | C | 加载随包的 MBTiles 样例<br>在页面里浏览矢量地图并缩放<br>请求一张栅格瓦片 PNG 并显示<br>切换到另一个样式 |
 | `whitebophir` | [WBO whiteboard](https://github.com/lovasoa/whitebophir) | C | 画笔、直线、矩形、文字工具都能画<br>橡皮擦可用<br>两个窗口打开同名白板，一边画另一边实时出现<br>画完等两三秒再关，重开后白板内容还在<br>把白板下载为 SVG 图片 |
 | `bytestash` | [ByteStash](https://github.com/jordan-dalby/ByteStash) | C | 注册第一个账号并登录<br>新建片段：标题、描述、多个代码文件，语法高亮正确<br>编辑、删除片段，重开应用后数据还在<br>按分类筛选、按关键字搜索<br>生成分享链接；退出登录后在应用里打开该链接，能只读查看且不能编辑 |
-| `portracker` | [Portracker](https://github.com/mostafa-wahied/portracker) | C | 打开即列出本机监听的端口和进程<br>启动一个新服务后列表里出现它的端口<br>给端口加备注、隐藏端口，重开后保持<br>按端口或进程名搜索 |
+| `portracker` | [Portracker](https://github.com/mostafa-wahied/portracker) | C | 打开即列出本机监听的端口和对应服务<br>启动一个新服务后刷新，列表里出现它的端口<br>输入关键字实时过滤<br>在列表、网格、表格三种视图之间切换，切换深浅色 |
 | `matterwiki` | [Matterwiki](https://github.com/Matterwiki/Matterwiki) | C | 首次启动创建管理员<br>新建主题并在其中写文章<br>编辑文章后能查看历史版本<br>搜索找到文章 |
 | `cloudcmd` | [Cloud Commander](https://github.com/coderaiser/cloudcmd) | C | 双栏浏览目录，进入子目录、返回上级<br>新建文件和文件夹、重命名、删除<br>在两栏之间复制、移动文件<br>用内置编辑器打开文本文件，修改后保存<br>把本机文件上传到当前目录 |
 | `accountill` | [Accountill](https://github.com/panshak/accountill) | C | 注册登录<br>新建客户和发票<br>登记一笔收款，发票状态变化<br>仪表盘显示收入 |
@@ -188,15 +188,15 @@
 | `homepage` | [Homepage](https://github.com/gethomepage/homepage) | C | 按 services.yaml 显示服务分组和卡片<br>书签（bookmarks.yaml）显示并能点开<br>搜索小组件输入关键字出现联想建议（由后端代理）<br>服务卡片显示 siteMonitor 响应时间（不验 ping）<br>resources 小组件显示本机 CPU、内存、磁盘 |
 | `dashy` | [Dashy](https://github.com/lissy93/dashy) | C | 按配置显示分组和应用磁贴，点击能打开链接<br>在界面里增删磁贴并选「保存到磁盘」（写回 conf.yml）；在设置里清掉本地改动后刷新，改动仍在<br>状态检查：磁贴显示在线或离线（走后端，不验 ping）<br>系统信息小组件显示主机内存、运行时长（来自后端）<br>切换主题；搜索栏能过滤磁贴 |
 | `linuxdash` | [linux-dash](https://github.com/tariqbuilds/linux-dash) | C | 打开显示 CPU、内存、磁盘、进程<br>数值定时刷新<br>切换系统、网络、应用等分组 |
-| `invoify` | [Invoify](https://github.com/al1abb/invoify) | C | 填写发票信息和条目，金额自动合计<br>实时预览发票<br>生成并下载 PDF<br>保存为模板，重开后能载入 |
+| `invoify` | [Invoify](https://github.com/al1abb/invoify) | C | 填写发票信息和条目，金额自动合计<br>实时预览发票<br>生成并下载 PDF<br>保存发票，重开后从已保存列表载入；导出 JSON |
 | `wetty` | [WeTTY](https://github.com/butlerx/wetty) | C | 打开即得到一个 shell 提示符<br>执行 ls、echo 等命令并看到输出<br>改变窗口大小后终端行列随之调整<br>运行 top 这类全屏程序能正常显示和退出 |
 | `ackee` | [Ackee](https://github.com/electerious/Ackee) | C | 登录<br>添加域名，拿到跟踪脚本<br>测试页访问后报表里出现<br>切换按日、按月的视图 |
-| `dashdot` | [dashdot](https://github.com/MauriceNino/dashdot) | C | 打开即显示 CPU、内存、磁盘、网络部件<br>数值随后端推送实时变化<br>在配置里隐藏一个部件，重开应用后仍隐藏<br>切换深浅色主题 |
+| `dashdot` | [dashdot](https://github.com/MauriceNino/dashdot) | C | 打开即显示 CPU、内存、磁盘、网络部件<br>数值随后端推送实时变化<br>显示本机的操作系统、主机名和运行时间<br>在应用里改配置只留 CPU 和内存两个部件，重开后生效（对应配置项 DASHDOT_WIDGET_LIST） |
 | `agar-io-clone` | [Agar.io clone](https://github.com/owenashurst/agar.io-clone) | C | 输入昵称进入游戏，鼠标控制细胞移动<br>吃到地图上的食物后细胞变大，排行榜实时更新<br>开两个窗口进同一局，互相看得见；体积明显大的一方能吞掉小的一方<br>分裂（空格）和喷射质量（W）可用<br>游戏内聊天：一个窗口发的消息另一个窗口收到 |
 | `raneto` | [Raneto](https://github.com/ryanlelek/Raneto) | C | 首页按目录列出文章，点开 Markdown 渲染正常<br>全文搜索能搜到文章正文里的词<br>用应用说明里给出的账号登录后，在线新建、编辑、删除文章，改动写回文件<br>新建分类（目录），导航里出现 |
 | `chronoframe` | [ChronoFrame](https://github.com/HoshinoSuzumi/chronoframe) | C | 创建管理员并登录后台<br>上传照片，生成缩略图并显示 EXIF<br>按时间浏览<br>新建相册并加入照片 |
 | `psitransfer` | [PsiTransfer](https://github.com/psi-4ward/psitransfer) | C | 选多个文件上传，显示进度，完成后得到下载链接<br>在应用里打开下载链接，能下载单个文件，也能打包下载 zip<br>设置下载密码，不输密码不能下载<br>设为一次性下载，下载一次后再打开链接提示已失效 |
 | `drift` | [Drift](https://github.com/MaxLeiter/Drift) | C | 注册登录<br>新建包含两个文件的片段<br>设为私有、公开或密码保护<br>在应用里打开分享链接查看 |
-| `dumbassets` | [DumbAssets](https://github.com/DumbWareio/DumbAssets) | C | 输入 PIN 进入<br>新建资产并添加子组件<br>上传照片和票据<br>保修到期日显示在提醒列表里 |
+| `dumbassets` | [DumbAssets](https://github.com/DumbWareio/DumbAssets) | C | 输入 PIN 进入<br>新建资产并添加子组件<br>上传照片和票据<br>按名称、型号、序列号搜索，给资产加标签并按标签筛选 |
 | `razzia` | [Razzia](https://github.com/Ralex91/Razzia) | C | 管理端新建一套题<br>开一局，得到房间码<br>另外两个窗口用房间码加入<br>答题后排行榜实时更新 |
 | `tasks-md` | [Tasks.md](https://github.com/BaldissaraMatheus/Tasks.md) | C | 新建、重命名、删除看板列<br>新建卡片并拖到别的列，重开应用后位置不丢<br>卡片内容保存为应用数据目录下对应列文件夹里的 .md 文件<br>给卡片加标签，并按标签筛选 |
