@@ -505,6 +505,33 @@ class ExclusiveTest(unittest.TestCase):
         claim(api, "obsidian", max_repos=1)
         self.assertIn("org/app-obsidian-alice", api.repos)
 
+    def test_max_players_lets_that_many_players_hold_one_project(self):
+        catalog = projects.parse({**listing(entry("excalidraw")), "max_players": 3})
+        api = FakeGitHub()
+        players = [ALICE, BOB] + [{"login": f"p{n}", "id": 20 + n, "type": "User"} for n in range(2)]
+        for player in players[2:]:
+            api.users[player["login"]] = player
+        take = lambda player: enroll.enroll(api, ORG, player, "excalidraw", sleep=lambda _: None, catalog=catalog, now=CONTEST_TIME,
+                                            clock=lambda: api.now)
+        for player in players[:3]:
+            take(player)
+        before = state(api)
+        with self.assertRaises(enroll.Refusal) as refused:
+            take(players[3])
+        self.assertIn("已经有 3 个人在做", str(refused.exception))
+        self.assertEqual(state(api), before)
+        take(BOB)
+        self.assertEqual(state(api), before, "a holder claims again freely")
+        api.repos["org/app-excalidraw-bob"]["archived"] = True
+        take(players[3])
+        self.assertIn("org/app-excalidraw-p1", api.repos)
+
+    def test_claim_reply_says_how_many_share_a_project_and_who_gets_the_migration_award(self):
+        catalog = projects.parse({**listing(entry("excalidraw")), "max_players": 3})
+        reply = open_issue(FakeGitHub(), form("excalidraw"), catalog=catalog, IDLE_DAYS="2").comments[7][0]
+        self.assertIn("最多 3 人做, 迁移完成奖只发质量评为优秀的项目, 几个人都是优秀的发给得分最高的那位", reply)
+        self.assertRegex(reply, r"请在 \d{4}-\d\d-\d\d \d\d:\d\d \(北京时间, 领取后 48 小时\) 之前至少 push 一次")
+
     def test_without_max_repos_a_player_holds_any_number_of_projects(self):
         api = FakeGitHub()
         for project in ("excalidraw", "obsidian", "foo"):
@@ -642,7 +669,7 @@ class IssueTest(unittest.TestCase):
         for case, app, opened, catalog, explained in cases:
             with self.subTest(case=case):
                 reply = open_issue(FakeGitHub(), form(app), opened=opened, catalog=catalog, IDLE_DAYS="2").comments[7][0]
-                self.assertEqual("「放弃项目」" in reply and "领取后 2 天内一直没有 push" in reply, explained)
+                self.assertEqual("「放弃项目」" in reply and "领取后 48 小时) 之前至少 push 一次" in reply, explained)
 
     def test_the_scheduled_max_repos_follows_the_claim_time_and_beats_the_variable(self):
         catalog = projects.parse({**listing(entry("excalidraw"), entry("obsidian"), entry("foo")),
@@ -701,14 +728,14 @@ class IssueTest(unittest.TestCase):
                 self.assertEqual(state(api), before)
 
     def test_claim_reply_promises_idle_release_only_for_idle_days_that_parse(self):
-        cases = {"0.5": "0.5", "1e1": "10", "0": None, "-2": None, "inf": None, "nan": None, "two": None, "": None}
+        cases = {"0.5": "12", "1e1": "240", "0": None, "-2": None, "inf": None, "nan": None, "two": None, "": None}
         for value, days in cases.items():
             with self.subTest(IDLE_DAYS=value):
                 issues = open_issue(FakeGitHub(), form("excalidraw"), catalog=CATALOG, IDLE_DAYS=value)
                 [reply] = issues.comments[7]
                 self.assertEqual(issues.issue["state_reason"], "completed")
                 self.assertIn("「放弃项目」", reply)
-                self.assertEqual(re.findall(r"领取后 (\S+) 天内一直没有 push", reply), [days] if days else [])
+                self.assertEqual(re.findall(r"领取后 (\S+) 小时\) 之前至少 push 一次", reply), [days] if days else [])
 
 
 if __name__ == "__main__":

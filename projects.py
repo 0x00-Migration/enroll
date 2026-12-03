@@ -68,6 +68,8 @@ class Catalog:
     # The optional "max_repos" of projects.json: ((from, limit), ...) in time order. The limit in force at a claim's time
     # wins over the MAX_REPOS variable, so a limit can change at a set moment (1 before the kick-off, 2 after) unattended.
     limits: tuple = ()
+    # The optional "max_players" of projects.json: how many players may hold one contest project at once (1 when unset).
+    max_players: int = 1
 
     def max_repos_at(self, when):
         """The scheduled limit on contest projects held at once at `when`; None before the first entry or with none."""
@@ -125,7 +127,15 @@ def parse(data):
             if long.startswith(short + "-"):
                 raise ValueError(f"projects.json: id {long!r} starts with id {short!r} and a hyphen, so one repository name "
                                  "could be a claim of either; rename one of them.")
-    return Catalog(parse_window(data, "warmup"), parse_window(data, "contest"), listed, parse_limits(data.get("max_repos", [])))
+    return Catalog(parse_window(data, "warmup"), parse_window(data, "contest"), listed, parse_limits(data.get("max_repos", [])),
+                   parse_max_players(data.get("max_players", 1)))
+
+
+def parse_max_players(value):
+    """projects.json's optional "max_players": a whole number, 1 or more."""
+    if type(value) is not int or value < 1:
+        raise ValueError(f"projects.json: max_players must be a whole number of players, 1 or more, not {value!r}.")
+    return value
 
 
 def parse_limits(raw):
@@ -191,7 +201,9 @@ def render(catalog):
         "在本仓库开「领取仓库」issue, 应用名填下面表里的 id.",
         "",
         "- 热身赛项目谁都能领, 只能在热身赛时间内领.",
-        "- 正式赛项目只能在正式赛时间内领, 同一时间只归一个人: 有人领了, 别人就领不了, 直到他放弃, 或者他领了之后一直没有 push, 项目被收回.",
+        ("- 正式赛项目只能在正式赛时间内领, 同一时间只归一个人: 有人领了, 别人就领不了, 直到他放弃, 或者他领了之后一直没有 push, 项目被收回."
+         if catalog.max_players == 1 else
+         f"- 正式赛项目只能在正式赛时间内领, 同一时间最多 {catalog.max_players} 个人做: 满了别人就领不了, 直到有人放弃, 或者领了之后一直没有 push, 项目被收回."),
         "- 不想做了, 开「放弃项目」issue: 仓库归档 (只读, 仍然公开), 正式赛项目回到列表.",
         "- 想加项目, 开「提名项目」issue, 维护者审核后加进列表. 加进列表后的一段时间里只有提名人能领, 列表里写着到几点.",
     ]

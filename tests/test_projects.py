@@ -63,6 +63,8 @@ class ProjectsTest(unittest.TestCase):
             "feature as number": listing(entry("notes", features=[1])),
             "time without offset": {**listing(), "contest": {"opens": "2026-12-01T00:00:00", "closes": "2026-12-07T23:59:59+08:00"}},
             "window closing first": {**listing(), "warmup": {"opens": "2026-11-29T00:00:00+08:00", "closes": "2026-11-27T00:00:00+08:00"}},
+            "max_players 0": {**listing(), "max_players": 0},
+            "max_players as text": {**listing(), "max_players": "3"},
             "max_repos not a list": {**listing(), "max_repos": {"from": "2026-12-02T20:00:00+08:00", "limit": 1}},
             "max_repos limit 0": {**listing(), "max_repos": [{"from": "2026-12-02T20:00:00+08:00", "limit": 0}]},
             "max_repos limit as text": {**listing(), "max_repos": [{"from": "2026-12-02T20:00:00+08:00", "limit": "1"}]},

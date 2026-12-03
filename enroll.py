@@ -5,7 +5,7 @@ import os
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import projects
 from github import ApiError, GitHub, eventually
@@ -69,16 +69,23 @@ def candidates(api, repos, prefix, ids, keep=lambda repo: True):
 
 
 def check_available(api, org, prefix, catalog, student, project, max_repos):
-    """Refuse a contest claim whose project has a holder or that would pass MAX_REPOS; the claimed repository does not hold it yet."""
+    """Refuse a contest claim whose project is held by as many players as it takes (catalog.max_players) or that would
+    pass MAX_REPOS; the claimed repository does not hold it yet."""
     repos = active_repos(api, org)
+    others = []
     for repo, values in candidates(api, repos, prefix, [project.id]):
         if values.get("PROJECT") != project.id:
             continue
-        if values.get("STUDENT_ID") != str(student["id"]):
-            raise Refusal(f"正式赛项目 `{project.id}` 现在归别人 ({repo['html_url']}), 同一时间一个项目只归一个人. "
+        if values.get("STUDENT_ID") == str(student["id"]):
+            raise Refusal(f"你已经领着正式赛项目 `{project.id}`: {repo['html_url']} (你改 GitHub 用户名之前领的), 同一个项目不能领两次. "
+                          "请接着在这个仓库里做; 有疑问请联系维护者.")
+        others.append(repo["html_url"])
+    if len(others) >= catalog.max_players:
+        if catalog.max_players == 1:
+            raise Refusal(f"正式赛项目 `{project.id}` 现在归别人 ({others[0]}), 同一时间一个项目只归一个人. "
                           "他放弃或者项目被收回以后, 项目会回到列表. 请换一个项目, 从领取页面重新开一个 issue.")
-        raise Refusal(f"你已经领着正式赛项目 `{project.id}`: {repo['html_url']} (你改 GitHub 用户名之前领的), 同一个项目不能领两次. "
-                      "请接着在这个仓库里做; 有疑问请联系维护者.")
+        raise Refusal(f"正式赛项目 `{project.id}` 已经有 {len(others)} 个人在做 ({' '.join(others)}), 同一时间一个项目最多 {catalog.max_players} 人. "
+                      "有人放弃或者被收回以后会空出名额. 请换一个项目, 从领取页面重新开一个 issue.")
     if max_repos is None:
         return
     contest = {listed.id for listed in catalog.projects.values() if not listed.warmup}
@@ -278,7 +285,19 @@ def claim_issue(api, org, issue):
         except ValueError as error:
             print(f"{error} The reply leaves idle release out.")
             days = None
-        note = "这个正式赛项目现在只归你. 不想做了, 开「放弃项目」issue 交还" + (f"; 领取后 {days:g} 天内一直没有 push, 项目会被收回." if days else ".")
+        if listed.max_players == 1:
+            note = "这个正式赛项目现在只归你."
+        else:
+            note = (f"这个正式赛项目同一时间最多 {listed.max_players} 人做, 迁移完成奖只发质量评为优秀的项目, 几个人都是优秀的发给得分最高的那位; "
+                    "名次按每个人自己的项目分排, 细则见官网赛事页.")
+        note += " 不想做了, 开「放弃项目」issue 交还."
+        if days:
+            claimed = variables(api, f"{org}/{os.environ.get('PREFIX') or PREFIX}{app}-{login}").get("CLAIMED_AT")
+            try:
+                due = (projects.moment(claimed) + timedelta(days=days)).astimezone(projects.BEIJING).strftime("%Y-%m-%d %H:%M")
+                note += f" 请在 {due} (北京时间, 领取后 {days * 24:g} 小时) 之前至少 push 一次, 否则项目自动收回; push 过一次就不会再因为这条被收回."
+            except (TypeError, ValueError):
+                note += f" 领取后 {days * 24:g} 小时内一直没有 push, 项目会被自动收回."
     return success_message(login, url, access, note)
 
 
