@@ -94,4 +94,4 @@
 - 恢复一个放弃或收回的领取: 在仓库 Settings 里取消归档, 删掉变量 `RELEASED_AT` 和 `RELEASE_REASON`; 有 `CLAIMED_AT` 的, 把它改成恢复的时间, 带时区, 比如 `2026-12-03T10:00:00+08:00`.
   收回从这个时间重新算 `IDLE_DAYS`, 恢复以前的 push 不算; 不改的话, 下一个小时又会被收回.
   填错 (没有时区、不是时间) 或删掉了, `Release idle claims` 跳过这个领取, 照样处理别的, 最后失败, 日志里列出这些仓库. 如果这期间正式赛项目已经被别人领了, 恢复后两个人同时领着, 先商量好.
-- 模板里的 acdev 版本在 `app-template/.github/workflows/check.yml` 的 `ACDEV_VERSION` 和 `package.json` 的 `@acde/api` 两处, 一起改. 已生成的仓库不会跟着变.
+- 模板里的 acdev 版本 (现在是 1.2.3) 在两处, 一起改: `app-template/.github/workflows/check.yml` 的 `ACDEV_VERSION`, 和工程里的 SDK `.acde-sdk/` (用那个版本的 acdev 在模板根目录跑 `acdev sdk update`, 它会一并改 `package.json` 和 `bun.lock`). 已生成的仓库不会跟着变.
