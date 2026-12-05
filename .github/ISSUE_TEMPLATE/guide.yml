@@ -1,0 +1,78 @@
+name: 攻略投稿
+description: 精选攻略奖投稿, 一篇一个 issue, 附上能直接打开的帖子链接
+title: "攻略投稿: "
+labels: ["guide"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        精选攻略奖最多选 20 篇: 发在 X 或 Discord 上的每篇 200 元, 发在国内平台 (小红书、抖音、B 站、视频号等) 的每篇 100 元. 参赛和不参赛的人都能投. 规则以 0x00.community 赛事页「奖项」为准.
+
+        - 一篇一个 issue, 每人最多 3 篇; 同一篇发到多个平台只算一次, 其他平台的链接写在下面「同一篇的其他链接」.
+        - 链接要能直接打开 (不登录也能看), 评选结束前不要删帖或改成私密.
+        - 12 月 13 日截止投稿, 12 月 14 日公布. 按内容质量 50%、曝光表现 30%、有效互动 20% 评选; 教程不准确、不能复现的不参评.
+        - 机器人不处理这个表单, 主办方会在 issue 里回复. 标题冒号后面写帖子标题.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 发在哪个平台
+      options:
+        - X (Twitter)
+        - Discord
+        - 小红书
+        - 抖音
+        - B 站
+        - 视频号
+        - 其他国内平台 (在链接后面写明)
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 帖子链接
+      description: 能直接打开的公开链接, 比如 https://x.com/<你的账号>/status/<编号>. 短链接请换成原始链接.
+      placeholder: https://x.com/...
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: 形式
+      options:
+        - 图文
+        - 视频
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: 讲的是哪个项目
+      description: 推荐清单卡片上的「认领 id」; 讲通用经验的写「通用」.
+      placeholder: teable
+    validations:
+      required: true
+  - type: textarea
+    id: also
+    attributes:
+      label: 同一篇的其他链接
+      description: 同一篇也发在别的平台的, 链接都写在这里 (只算一次). 没有就留空.
+  - type: input
+    id: author
+    attributes:
+      label: 作者在帖子平台上的账号
+      description: 用来核对帖子是你发的, 比如 X 的 @用户名、小红书号.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 原创, 是我自己写的或拍的
+          required: true
+        - label: 写的是在 Dopame OS 上迁移、打包或排错的实际过程, 别人照着能复现
+          required: true
+        - label: 帖子带了 #StarHunter 和 #0x00Community 两个话题和赛事页链接
+          required: true
+        - label: 链接公开可见, 评选结束前不删帖、不改成私密
+          required: true

@@ -656,7 +656,7 @@ class IssueTest(unittest.TestCase):
                 text = (forms / name).read_text(encoding="utf-8")
                 self.assertIn(f"\ntitle: {title}\n", text)
                 self.assertIn(f"\n      label: {enroll.APP_LABEL}\n", text)
-        for name in ("nominate.yml", "score-appeal.yml"):
+        for name in ("nominate.yml", "score-appeal.yml", "guide.yml"):
             with self.subTest(form=name):
                 title = re.search(r'^title: "(.*)"$', (forms / name).read_text(encoding="utf-8"), re.M)[1].strip()
                 self.assertNotIn(title, enroll.ROUTES)
