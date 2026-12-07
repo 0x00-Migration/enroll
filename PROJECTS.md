@@ -200,3 +200,4 @@
 | `dumbassets` | [DumbAssets](https://github.com/DumbWareio/DumbAssets) | C | 输入 PIN 进入<br>新建资产并添加子组件<br>上传照片和票据<br>按名称、型号、序列号搜索，给资产加标签并按标签筛选 |
 | `razzia` | [Razzia](https://github.com/Ralex91/Razzia) | C | 管理端新建一套题<br>开一局，得到房间码<br>另外两个窗口用房间码加入<br>答题后排行榜实时更新 |
 | `tasks-md` | [Tasks.md](https://github.com/BaldissaraMatheus/Tasks.md) | C | 新建、重命名、删除看板列<br>新建卡片并拖到别的列，重开应用后位置不丢<br>卡片内容保存为应用数据目录下对应列文件夹里的 .md 文件<br>给卡片加标签，并按标签筛选 |
+| `deer-flow` | [DeerFlow](https://github.com/bytedance/deer-flow) | A | 注册本地账号并登录<br>新建对话，提一个要联网查资料的问题，得到带来源链接的研究报告<br>让它写一段 Python 代码并在沙箱里运行，对话里看到运行结果和生成的文件<br>上传一个 PDF 或 CSV，让它总结或分析内容<br>关掉应用再打开，对话历史还在，能接着上次的对话继续问 |

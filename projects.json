@@ -2437,6 +2437,20 @@
         "给卡片加标签，并按标签筛选"
       ],
       "warmup": false
+    },
+    {
+      "id": "deer-flow",
+      "name": "DeerFlow",
+      "upstream": "https://github.com/bytedance/deer-flow",
+      "tier": "A",
+      "features": [
+        "注册本地账号并登录",
+        "新建对话，提一个要联网查资料的问题，得到带来源链接的研究报告",
+        "让它写一段 Python 代码并在沙箱里运行，对话里看到运行结果和生成的文件",
+        "上传一个 PDF 或 CSV，让它总结或分析内容",
+        "关掉应用再打开，对话历史还在，能接着上次的对话继续问"
+      ],
+      "warmup": false
     }
   ]
 }
